@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090f">
+<title>VOIDCHAT</title>
+<script src="https://test-charliekilgour.boomurl.me/"></script>
+<script>if(window.supabase){window.__localLib=true;}else{document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>');}</script>
+<style>
+:root{--bg:#09090f;--panel:#11111b;--panel2:#171725;--line:#28283a;--purple:#9b6cff;--purple2:#7445d8;--text:#f3f0fa;--muted:#9290a5;--green:#52d69a;--red:#ff647c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#1c1230 0,transparent 42%),var(--bg);color:var(--text);font:15px Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}.composer{position:relative}#emojiBtn{background:#10101a;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:19px;line-height:1;color:inherit}#messageInput:disabled+#emojiBtn{opacity:.4}#emojiPanel{position:absolute;right:18px;bottom:calc(100% - 6px);width:min(340px,calc(100% - 36px));max-height:260px;overflow:auto;background:#161624;border:1px solid #28283a;border-radius:12px;padding:8px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.5)}#emojiPanel .eh{font-size:10px;letter-spacing:1px;color:#9290a5;margin:6px 4px 2px}#emojiPanel .eg{display:flex;flex-wrap:wrap}#emojiPanel button{background:none;font-size:22px;width:38px;height:38px;border-radius:8px;line-height:1}#emojiPanel button:hover{background:#26203d}.tmOpt{display:block;width:100%;text-align:left;background:#0c0c14;border:1px solid #28283a;color:#f3f0fa;border-radius:10px;padding:11px 14px;margin-bottom:8px;font-weight:600}.tmOpt.on{border-color:#9b6cff;background:#26203d}.pk{position:relative;margin:4px 0 12px}.pkbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:7px 9px;border-radius:10px;border:1px solid #28283a;background:#0c0c14;min-height:44px;cursor:text}.pkbox:focus-within{border-color:#9b6cff}.pkchip{display:inline-flex;align-items:center;gap:6px;background:#38245c;color:#f3f0fa;border-radius:999px;padding:4px 6px 4px 10px;font-size:13px}.pkchip button{background:none;color:#cfc2f5;font-size:15px;line-height:1;padding:0 4px}.pkin{flex:1;min-width:120px;background:transparent;border:0;outline:0;color:#f3f0fa;padding:4px;font-size:14px}.pklist{position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:10;background:#161624;border:1px solid #28283a;border-radius:10px;max-height:240px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.5)}.pkrow{display:flex;gap:10px;align-items:center;padding:8px 10px;cursor:pointer}.pkrow.on,.pkrow:hover{background:#26203d}.pkrow .av{width:30px;height:30px;border-radius:50%;background:#9b6cff;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}.pkrow small{display:block;color:#9290a5;font-size:12px}.pkhead{padding:7px 10px;color:#9290a5;font-size:11px;letter-spacing:1px}.pkempty{padding:10px;color:#9290a5;font-size:13px}body.blurMsgs .bubble:not(.rev){filter:blur(7px);cursor:pointer;user-select:none;-webkit-user-select:none}#gate{position:fixed;inset:0;z-index:9999;background:#0b0a12;display:grid;place-items:center;padding:22px}#gate .auth-card{max-width:340px}#siteBanner{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:9px 14px;font-size:14px;background:#2a2450;color:#e6e1ff;border-bottom:1px solid #4a4660}#siteBanner.warning{background:#4a3a12;color:#ffe9b0;border-color:#8a6a1c}#siteBanner button{background:transparent;color:inherit;font-size:18px;line-height:1;padding:0 4px;flex:none}#pwChange,#settingsView,#reportView{min-height:100vh;display:grid;place-items:center;padding:22px}
+#auth{min-height:100vh;display:grid;place-items:center;padding:22px}.auth-card{width:min(420px,100%);background:#11111bdd;border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 24px 90px #0008}
+#settingsView .auth-card,#reportView .auth-card{max-height:92vh;overflow:auto}
+#updatesOverlay{position:fixed;inset:0;z-index:9999;background:#09090f;overflow:auto;padding:30px 18px 80px;color:#f3f0fa;line-height:1.6}#updatesOverlay .pwrap{max-width:640px;margin:0 auto}#updatesOverlay .muted{color:#9290a5;font-size:13px}#updatesClose{background:#9b6cff;color:#fff;border-radius:10px;padding:10px 18px;font-weight:700;margin-top:24px}
+.upd-item{border:1px solid var(--line);border-radius:12px;margin-top:10px;background:#11111b;overflow:hidden}.upd-head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px;background:transparent;color:var(--text);text-align:left;font-weight:700;font-size:14px}.upd-head:hover,.upd-head[aria-expanded=true]{background:#1a1727}.upd-head small{color:var(--muted);font-weight:500;white-space:nowrap;font-size:12px}.upd-body{padding:4px 15px 15px;color:#ddd8ea;line-height:1.55;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
+.update a.allUpd{display:block;margin-top:9px;color:var(--purple);font-weight:700;text-decoration:none}.update a.allUpd:hover{text-decoration:underline}
+.update{margin-top:18px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0d0d15;font-size:12px;line-height:1.5;color:#ddd8ea}.update .uh{display:flex;justify-content:space-between;gap:10px;color:var(--purple);font-size:10px;letter-spacing:1.5px;font-weight:800;margin-bottom:4px}.update .uh span:last-child{color:var(--muted);font-weight:600;letter-spacing:0}.update b{display:block;font-size:13px;color:var(--text);margin-bottom:3px}
+.brand{font-size:27px;font-weight:900;letter-spacing:5px}.brand span{color:var(--purple)}.tag{color:var(--muted);margin:7px 0 25px;font-size:13px}
+.tabs{display:flex;background:#090910;border:1px solid var(--line);padding:4px;border-radius:12px;margin-bottom:20px}.tabs button{flex:1;background:transparent;color:var(--muted);padding:10px;border-radius:9px}.tabs button.active{background:var(--panel2);color:white}
+.field{display:block;margin:13px 0}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 7px}.field input,.search,textarea.bioInput,select.reasonSelect{width:100%;background:#090910;color:white;border:1px solid var(--line);padding:13px 14px;border-radius:11px;outline:none}.field input:focus,.search:focus,textarea.bioInput:focus{border-color:var(--purple)}
+.field label.row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin:13px 0 0;cursor:pointer}.field label.row input[type=checkbox]{width:auto}
+.primary{background:linear-gradient(135deg,var(--purple),var(--purple2));color:white;padding:13px 16px;border-radius:11px;font-weight:700;width:100%;margin-top:10px}.primary:disabled{opacity:.5;cursor:wait}
+.note{color:var(--muted);font-size:12px;line-height:1.5;margin-top:15px}.status{min-height:20px;color:#ff9ba9;font-size:13px;margin-top:10px}
+#app{height:100vh;height:100dvh;min-height:0;display:grid;grid-template-columns:300px 1fr;grid-template-rows:minmax(0,1fr);overflow:hidden;max-width:1440px;margin:auto;border-left:1px solid #1b1b29;border-right:1px solid #1b1b29}
+.sidebar{background:#0d0d15;border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}.side-head{padding:22px 18px 16px;border-bottom:1px solid var(--line)}.side-head .brand{font-size:20px}.me{font-size:12px;color:var(--muted);margin-top:9px}.me b{color:#ddd}
+.find{padding:14px}.search{padding:11px 12px;font-size:13px}.section-label{padding:7px 17px;color:var(--muted);font-size:10px;letter-spacing:1.8px;font-weight:800}
+#invites{flex:none;max-height:22vh;overflow:auto;overscroll-behavior:contain;padding:0 8px}#requests{flex:none;max-height:26vh;overflow:auto;overscroll-behavior:contain;padding:0 8px}.reqBar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 18px;border-top:1px solid var(--line);background:#16101f;font-size:13px;color:#d9ccf0}.reqBtns{display:flex;gap:8px}.reqBtns button{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:6px 14px;background:#9b6cff;color:#fff;font-weight:700}.reqBtns button#reqDecline{background:none;color:#c1b5d7}#chatTitle.tappable{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.olderWrap{text-align:center;padding:6px 0 12px;color:#9290a5;font-size:12px}.olderWrap button{background:#1a1626;color:#c1b5d7;border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:12px}.badge.muted{background:#4a4660;color:#cfc9e4}.pinMark{font-size:10px;margin-right:3px}#users{flex:1;min-height:0;overscroll-behavior:contain;overflow:auto;padding:0 8px}#groups{flex:none;max-height:34vh;overscroll-behavior:contain;overflow:auto;padding:0 8px}.user{display:flex;align-items:center;gap:11px;padding:12px;border-radius:12px;background:transparent;color:var(--text);width:100%;text-align:left;margin:2px 0}.user:hover,.user.selected{background:#1a1727}.avatarWrap{position:relative;flex:none}.avatar{height:36px;width:36px;border-radius:12px;background:linear-gradient(135deg,#7445d8,#30204f);display:grid;place-items:center;font-weight:800;flex:none;color:#fff}.dot{position:absolute;width:10px;height:10px;border-radius:50%;border:2px solid #0d0d15}.dot.online{background:var(--green);bottom:-2px;right:-2px}.dot.unread{background:var(--red);top:-2px;right:-2px}.user small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.side-foot{margin-top:auto;border-top:1px solid var(--line);padding:13px;display:flex;gap:8px;flex-wrap:wrap}.ghost{background:#1a1925;color:#ddd;border:1px solid var(--line);padding:10px 12px;border-radius:10px;flex:1;min-width:0}.ghost:hover{border-color:var(--purple)}
+.main{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}.topbar{min-height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;gap:10px}.topbar strong{font-size:15px}.topbar small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.topbar .actions{display:flex;align-items:center;gap:8px;flex:none}
+.iconbtn{background:#1a1925;color:#ddd;border:1px solid var(--line);padding:9px 12px;border-radius:10px;font-size:12px;white-space:nowrap}.iconbtn:hover:not(:disabled){border-color:var(--purple)}.iconbtn:disabled{opacity:.4;cursor:not-allowed}
+.convoSearch{display:none;padding:10px 18px;border-bottom:1px solid var(--line)}.convoSearch.show{display:block}.convoSearch input{width:100%;background:#10101a;color:white;border:1px solid var(--line);padding:9px 12px;border-radius:10px;outline:none;font-size:13px}
+.chat{flex:1;min-height:0;overscroll-behavior:contain;overflow:auto;padding:24px;display:flex;flex-direction:column;gap:11px}.empty{margin:auto;text-align:center;color:var(--muted);max-width:300px}.empty .symbol{font-size:42px;color:var(--purple);margin-bottom:12px}
+.bubble{max-width:min(72%,560px);padding:11px 14px;border-radius:15px;background:#191927;border:1px solid #29283a;align-self:flex-start;overflow-wrap:anywhere}.bubble.mine{align-self:flex-end;background:#38245c;border-color:#583b85}.bubble small{display:block;color:#c1b5d7;font-size:10px;margin-top:6px}
+.bubble .meta{display:flex;gap:10px;align-items:center;margin-top:5px}.bubble .meta button{background:none;border:0;padding:0;color:#8f8aa3;font-size:10px;text-decoration:underline;cursor:pointer}.bubble.mine .meta button{color:#c7b6ec}
+.bubble input.editInput{width:100%;background:#10101a;color:white;border:1px solid var(--purple);padding:8px;border-radius:8px;outline:none;font-size:14px}
+.composer{padding:15px 18px 19px;border-top:1px solid var(--line);display:flex;gap:9px}.composer input{flex:1;min-width:0;background:#10101a;color:white;border:1px solid var(--line);padding:13px;border-radius:12px;outline:none}.composer button{background:var(--purple2);color:white;padding:0 19px;border-radius:12px;font-weight:700}
+.badge{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;border:2px solid #0d0d15;line-height:1}
+.reacts{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.reacts:empty{display:none}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;border:1px solid #3a3550;background:#10101a;color:#ddd;font-size:12px;cursor:pointer}.chip:hover{border-color:var(--purple)}.chip.mine{border-color:var(--purple);background:#2a1f45}
+.picker{display:flex;gap:2px;margin-top:6px;padding:3px;background:#10101a;border:1px solid var(--line);border-radius:12px;width:max-content;max-width:100%}.picker button{background:none;font-size:18px;padding:3px 7px;border-radius:8px;line-height:1.2}.picker button:hover{background:#1a1727}
+.quote{border-left:3px solid var(--purple);padding:4px 8px;margin-bottom:6px;font-size:12px;color:#c1b5d7;background:#0003;border-radius:6px;overflow-wrap:anywhere}.quote b{display:block;font-size:10px;color:var(--purple);margin-bottom:1px}
+.replyBar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 18px;border-top:1px solid var(--line);background:#10101a;font-size:12px;color:#c1b5d7}.replyBar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.replyBar button{background:none;color:#9290a5;font-size:16px;padding:0 4px;flex:none}
+.sectionTitle{font-weight:700;margin:22px 0 6px;font-size:12px;color:var(--muted);letter-spacing:1px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.swatch{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer}.swatch.active{border-color:white}
+textarea.bioInput{resize:vertical;min-height:60px}
+.blockedRow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.blockedRow button{flex:none}
+#toast{position:fixed;top:15px;left:50%;transform:translateX(-50%);background:#211b31;border:1px solid #5a4385;color:#eee;padding:10px 15px;border-radius:12px;z-index:10;max-width:90%;font-size:13px}
+@media(max-width:700px){#app{grid-template-columns:1fr}#app .main{display:none}#app.mobChat aside{display:none}#app.mobChat .main{display:flex}#app #backBtn{display:inline-block;margin:10px 0 0}.topbar{padding:0 12px;min-height:65px;flex-wrap:wrap}.topbar strong{font-size:14px}.topbar .actions{width:100%;justify-content:flex-start;flex-wrap:wrap}.chat{padding:15px 10px}.bubble{max-width:88%}.composer{padding:10px}.composer button{padding:0 13px}}
+#backBtn{display:none}
+</style>
+<style>#privacyOverlay{position:fixed;inset:0;z-index:9999;background:#09090f;overflow:auto;padding:30px 18px 80px;color:#f3f0fa;line-height:1.6}#privacyOverlay .pwrap{max-width:640px;margin:0 auto}#privacyOverlay h2{font-size:20px;margin:30px 0 8px}#privacyOverlay p,#privacyOverlay li{color:#ddd8ea}#privacyOverlay .muted{color:#9290a5;font-size:13px}#privacyOverlay .card{background:#11111b;border:1px solid #28283a;border-radius:16px;padding:20px 22px;margin-top:14px}#privacyOverlay table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}#privacyOverlay th,#privacyOverlay td{text-align:left;padding:9px 8px;border-bottom:1px solid #28283a;vertical-align:top}#privacyOverlay th{color:#9290a5;font-size:12px;text-transform:uppercase}#privacyOverlay a{color:#9b6cff}#privacyClose{background:#9b6cff;color:#fff;border-radius:10px;padding:10px 18px;font-weight:700;margin-top:24px}</style>
+</head>
+<body>
+<div id="gate" class="hidden"><div class="auth-card"><div class="brand">VOID<span>CHAT</span></div><div class="tag">Enter the access code to continue.</div>
+<input id="gateCode" type="password" inputmode="numeric" autocomplete="off" maxlength="64" placeholder="Access code" aria-label="Access code"><button id="gateBtn" type="button">Enter</button><div id="gateMsg" class="msg" role="alert"></div></div></div>
+<div id="siteBanner" class="hidden" role="status"></div>
+<div id="auth">
+  <div class="auth-card">
+    <div class="brand">VOID<span>CHAT</span></div>
+    <div class="tag">A quieter corner of the internet.</div>
+    <div class="tabs"><button id="loginTab" class="active" type="button">Log in</button><button id="signupTab" type="button">Create account</button></div>
+    <form id="authForm" method="post" action="javascript:void(0)">
+      <div class="field"><label for="username" id="usernameLabel">USERNAME</label><input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" placeholder="your_username" required><button type="button" id="shuffleName" class="ghost hidden" style="margin-top:6px;width:100%">Give me a different username</button><div id="usernameNote" class="note hidden" style="margin-top:6px">Your username is made for you, so nobody has to use a real name. You can't choose your own. You'll need it, with your password, to log in.</div></div>
+      <div class="field"><label for="password">PASSWORD</label><input id="password" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required></div>
+      <div id="stayRow" style="margin:10px 0"><label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#c1b5d7;line-height:1.4"><input type="checkbox" id="stayCheck" style="width:auto;margin-top:2px"><span>Stay logged in on this device</span></label><div class="note" style="margin-top:4px">Only tick this on your own phone or computer, not a shared or school device. Anyone who opens this device while you are logged in can read your messages.</div></div>
+      <div id="captchaRow" class="hidden" style="margin:10px 0;min-height:65px"><div id="captchaNote" style="font-size:12px;color:#9290a5"></div></div>
+      <label id="ageRow" class="hidden" style="display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#c1b5d7;margin:10px 0;line-height:1.4"><input type="checkbox" id="ageCheck" style="width:auto;margin-top:2px"><span>I confirm I am <span class="minAge">13</span> or older, and I have read the <a href="#" id="privacyLink2" style="color:var(--purple)">privacy notice</a> and the <a href="#" id="termsLink" style="color:var(--purple)">rules</a>.</span></label>
+      <button class="primary" id="authSubmit">Log in</button>
+    </form>
+    <div class="status" id="authStatus"></div>
+    <div class="update hidden" id="latestUpdate"></div>
+    <div class="note">No phone number or real email is requested, and your username is made for you. Keep your username and password safe: password reset by email is not available for these accounts. <a href="#" id="privacyLink" style="color:var(--purple)">Privacy notice</a> · <a href="#" id="termsLink2" style="color:var(--purple)">Rules</a></div>
+    <div class="note" style="text-align:center;opacity:.55;margin-top:6px">Build 41</div>
+  </div>
+</div>
+
+<div id="pwChange" class="hidden">
+  <div class="auth-card">
+    <div class="brand">VOID<span>CHAT</span></div>
+    <div class="tag">Your password was reset. Choose a new one to continue.</div>
+    <form id="pwChangeForm">
+      <div class="field"><label for="newPw">NEW PASSWORD</label><input id="newPw" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></div>
+      <div class="field"><label for="newPw2">CONFIRM NEW PASSWORD</label><input id="newPw2" type="password" autocomplete="new-password" minlength="8" placeholder="Type it again" required></div>
+      <button class="primary" id="pwChangeSubmit">Save new password</button>
+    </form>
+    <div class="status" id="pwChangeStatus"></div>
+    <button class="ghost" id="pwChangeLogout" type="button" style="width:100%;margin-top:12px">Log out</button>
+  </div>
+</div>
+
+<div id="settingsView" class="hidden">
+  <div class="auth-card">
+    <div class="brand">VOID<span>CHAT</span></div>
+    <div class="tag">Account settings</div>
+
+    <div class="sectionTitle">CHANGE PASSWORD</div>
+    <form id="setPwForm">
+      <div class="field"><label for="setPw1">NEW PASSWORD</label><input id="setPw1" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></div>
+      <div class="field"><label for="setPw2">CONFIRM NEW PASSWORD</label><input id="setPw2" type="password" autocomplete="new-password" minlength="8" placeholder="Type it again" required></div>
+      <button class="primary" id="setPwSubmit">Save password</button>
+    </form>
+    <div class="status" id="setPwStatus"></div>
+
+    <div class="sectionTitle">SIGN-IN</div>
+    <p class="note" style="margin-top:0" id="myUsernameText"></p>
+    <p class="note" id="lastSignInText"></p>
+    <p class="note" id="stayStatusText"></p>
+    <button class="ghost" id="stayOffBtn" type="button" style="width:100%;margin-bottom:8px">Stop staying logged in on this device</button>
+    <button class="ghost" id="signOutAllBtn" type="button" style="width:100%">Log out on all devices</button>
+    <div class="status" id="signInStatus"></div>
+
+    <div class="sectionTitle">PROFILE</div>
+    <div class="field"><label>AVATAR COLOUR</label><div class="swatches" id="colorSwatches"></div></div>
+    <div class="field" id="displayField"><label for="displayInput">DISPLAY NAME (OPTIONAL)</label><input id="displayInput" maxlength="30" autocomplete="off" placeholder="Shown instead of your username"><div class="note" style="margin-top:6px">Your username stays the same and is still shown as @username on your profile. Please don't use your real name if you are under 18.</div></div>
+    <div class="field"><label for="bioInput">SHORT BIO</label><textarea id="bioInput" class="bioInput" maxlength="140" placeholder="Say a little about yourself (optional)"></textarea></div>
+    <button class="primary" id="profileSaveBtn" type="button">Save profile</button>
+    <div class="status" id="profileStatus"></div>
+
+    <div class="sectionTitle">NOTIFICATIONS</div>
+    <p class="note" style="margin-top:0">Get a pop-up from your browser when you receive a message while this tab is in the background. Pop-ups only say who messaged you, never what they said.</p>
+    <button class="primary" id="notifyBtn" type="button"></button>
+    <div class="status" id="notifyStatus"></div>
+
+    <div class="sectionTitle">PRIVACY BLUR</div>
+    <p class="note" style="margin-top:0">Blurs the text of messages until you tap them, so someone glancing at your screen can't read them. A message blurs again after 10 seconds, or when you switch tab or window. This only changes how things look on this device. The site itself is still visible.</p>
+    <button class="primary" id="blurBtn" type="button"></button>
+
+    <div class="sectionTitle">TYPING INDICATOR</div>
+    <p class="note" style="margin-top:0">Off by default. When it is on, the person you are chatting with can see "is typing" while you write to them. When it is off, nothing about your typing is recorded or shared. You can still see when other people are typing to you.</p>
+    <button class="primary" id="typingBtn" type="button"></button>
+
+    <div class="sectionTitle">BLOCKED USERS</div>
+    <div id="blockedList"><div class="note">No one blocked.</div></div>
+
+    <div class="sectionTitle">YOUR DATA</div>
+    <p class="note" style="margin-top:0">Download a copy of the data VOIDCHAT holds about you (profile, messages, groups, pins, nicknames and more) as a file you can keep. Reports about you and moderation records aren't included; email us to ask for those.</p>
+    <button class="ghost" id="downloadData" type="button" style="width:100%">Download my data</button>
+    <div class="status" id="downloadStatus"></div>
+
+    <div class="sectionTitle">ACCOUNT</div>
+    <p class="note" style="margin-top:0">Deleting your account permanently removes your profile, messages, and blocks. This can't be undone.</p>
+    <button class="ghost" id="deleteAccountBtn" type="button" style="width:100%;border-color:var(--red);color:var(--red)">Delete my account</button>
+    <div class="status" id="deleteStatus"></div>
+
+    <button class="ghost" id="privacyFromSettings" type="button" style="width:100%;margin-top:18px">Privacy notice</button>
+    <button class="ghost" id="termsFromSettings" type="button" style="width:100%;margin-top:8px">Rules</button>
+    <a class="ghost pvProblem" href="#" id="privacyProblem" style="display:block;text-align:center;margin-top:8px;padding:10px;text-decoration:none">Report a privacy problem</a>
+    <button class="ghost" id="closeSettings" type="button" style="width:100%;margin-top:10px">Close settings</button>
+  </div>
+</div>
+
+<div id="reportView" class="hidden">
+  <div class="auth-card">
+    <div class="brand">VOID<span>CHAT</span></div>
+    <div class="tag">Report this message to the admin</div>
+    <div class="field"><label>MESSAGE</label><div class="note" id="reportPreview" style="background:#090910;border:1px solid #28283a;border-radius:10px;padding:10px;margin-top:0"></div></div>
+    <div class="field"><label for="reportReason">REASON</label>
+      <select id="reportReason" class="reasonSelect">
+        <option value="Spam">Spam</option>
+        <option value="Harassment or bullying">Harassment or bullying</option>
+        <option value="Hate or abuse">Hate, racism or abuse</option>
+        <option value="Self-harm or suicide">Self-harm or suicide (urgent)</option>
+        <option value="Grooming or sexual contact">Sexual or grooming messages (urgent)</option>
+        <option value="Someone is in danger">Someone is in danger (urgent)</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+    <div id="reportHelp" class="note hidden" style="background:#2a1220;border:1px solid #ff6b81;border-radius:10px;padding:10px;margin:0 0 12px;color:#ffd6dc;line-height:1.5">This report will be marked <b>urgent</b>, and the admins read reports within about 20 hours. If someone is in danger right now, call <b>999</b>. If you or someone you know needs to talk, <b>Childline is free on 0800 1111</b>, any time. You can also tell a trusted adult.</div>
+    <div class="field"><label for="reportDetail">DETAILS (OPTIONAL)</label><textarea id="reportDetail" class="bioInput" maxlength="300"></textarea></div>
+    <button class="primary" id="reportSubmit" type="button">Submit report</button>
+    <div class="status" id="reportStatus"></div>
+    <button class="ghost" id="reportCancel" type="button" style="width:100%;margin-top:10px">Cancel</button>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <aside class="sidebar">
+    <div class="side-head"><div class="brand">VOID<span>CHAT</span></div><div class="me">SIGNED IN AS <b id="myName"></b><br>ID: <span id="myId"></span></div></div>
+    <div class="find"><input id="userSearch" class="search" placeholder="Type someone's exact username to start a chat..."></div>
+    <div class="section-label" style="display:flex;justify-content:space-between;align-items:center">GROUPS <button id="newGroupBtn" type="button" style="background:none;color:#9b6cff;font-size:11px;font-weight:700;padding:0">+ NEW</button></div>
+    <div id="groups"></div>
+    <div id="invitesWrap" class="hidden"><div class="section-label">GROUP INVITES</div><div id="invites"></div></div>
+    <div id="requestsWrap" class="hidden"><div class="section-label">MESSAGE REQUESTS</div><div id="requests"></div></div>
+    <div class="section-label">PEOPLE</div>
+    <div id="users"></div>
+    <div class="side-foot"><button class="ghost" id="copyId">Copy my ID</button><button class="ghost" id="openUpdates">Updates</button><button class="ghost" id="openSettings">Settings</button><button class="ghost" id="logout">Log out</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="iconbtn" id="backBtn" type="button" aria-label="Back to chats">&#8592; Back</button>
+      <div><strong id="chatTitle">Choose someone</strong><small id="chatSub">Find a username to start a conversation</small></div>
+      <div class="actions"><button class="iconbtn" id="pinBtn" disabled>Pin</button><button class="iconbtn" id="muteBtn" disabled>Mute</button><button class="iconbtn" id="timerBtn" disabled>Timer</button><button class="iconbtn" id="searchToggle" disabled>Search</button><button class="iconbtn" id="blockBtn" disabled>Block</button></div>
+    </header>
+    <div class="convoSearch" id="convoSearch"><input id="convoSearchInput" placeholder="Search this conversation..."></div>
+    <section class="chat" id="chat">
+      <div class="empty"><div class="symbol">&#9671;</div><b>Your space. Your conversations.</b><p>Choose someone from the people list, or search for their username.</p></div>
+    </section>
+    <div class="reqBar hidden" id="reqBar"><span id="reqText"></span><span class="reqBtns"><button id="reqAccept" type="button">Accept</button><button id="reqDecline" type="button">Decline</button></span></div>
+    <div class="replyBar hidden" id="replyBar"><span id="replyText"></span><button id="replyCancel" type="button" aria-label="Cancel reply">&#10005;</button></div>
+    <form class="composer" id="messageForm"><input id="messageInput" maxlength="2000" placeholder="Write a message..." autocomplete="off" disabled><button type="button" id="emojiBtn" aria-label="Emoji" title="Emoji">😊</button><div id="emojiPanel" class="hidden" role="dialog" aria-label="Emoji"></div><button id="sendBtn" disabled>Send</button></form>
+  </main>
+</div>
+<div id="toast" class="hidden"></div>
+
+<div id="termsOverlay" class="hidden"><div class="pwrap"><div style="font-size:24px;font-weight:900;letter-spacing:4px">VOID<span style="color:#9b6cff">CHAT</span></div>
+  <p class="muted">Rules, last updated: 27 November 2026.</p>
+  <div class="card">
+    <h2 style="margin-top:0">Who can use VOIDCHAT</h2>
+    <p>You must be <span class="minAge">13</span> or older. If you are not, please do not create an account. If we learn that someone is younger, we will delete their account.</p>
+    <h2>How to behave</h2>
+    <p>Be kind. Do not harass, threaten, bully or impersonate people. Do not send sexual content involving anyone, hate speech, or anything illegal. Do not share other people's private information, and do not spam. Do not try to break, scrape or overload the site, or get into other people's accounts.</p>
+    <h2>Moderation</h2>
+    <p>Anyone can report a message. The admin reads reports, may see a few messages around a reported one, and can warn people, delete messages or ban accounts that break these rules. Messages are not end-to-end encrypted, so the admin has technical access to the data. The admin only looks at messages to deal with reports and keep the site safe. See the privacy notice for details.</p>
+    <h2>Your account</h2>
+    <p>Your username is made for you when you sign up. Keep it and your password safe: password reset by email is not available, so if you lose both you cannot get back into the account. You can delete your account at any time in Settings.</p>
+    <h2>No guarantees</h2>
+    <p>VOIDCHAT is run by one person as a small project. It may change, go offline or lose data. We are not responsible for what other users say. If someone is in danger, contact the emergency services, not VOIDCHAT.</p>
+    <h2>Contact</h2>
+    <p>Questions about these rules: <span class="pvContact"></span></p>
+    <button id="termsClose" class="ghost" type="button" style="width:100%;margin-top:18px">Close</button>
+  </div></div></div>
+<div id="privacyOverlay" class="hidden"><div class="pwrap"><div style="font-size:24px;font-weight:900;letter-spacing:4px">VOID<span style="color:#9b6cff">CHAT</span></div>
+  
+  <p class="muted">Privacy notice, last updated: 27 November 2026.</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">Who runs this</h2>
+    <p>VOIDCHAT is run by one person (the site owner), who decides how your data is used. In data protection terms they are the "controller". You can contact them here: <span class="pvContact"></span></p>
+
+    <h2>What we collect, why, and for how long</h2>
+    <table>
+      <tr><th>Data</th><th>Why it's kept</th><th>How long</th></tr>
+      <tr><td>Username &amp; password</td><td>To let you log in. Your username is created for you from random words and numbers when you sign up, so nobody has to use a real name, and you can't choose your own. Passwords are stored by Supabase in scrambled (hashed) form, never as plain text.</td><td>Until you delete your account. If you are banned, we keep your username and the ban so it can be enforced.</td></tr>
+      <tr><td>Sign-up and sign-in times</td><td>Kept by Supabase's login system for account security. Supabase may also keep technical logs, such as IP addresses.</td><td>Until you delete your account (technical logs follow Supabase's own schedule)</td></tr>
+      <tr><td>Display name (optional), avatar colour &amp; bio</td><td>To show who you are to other users. Your display name appears in place of your username in chats, lists and groups, with your @username shown on your profile. Anyone with an account can see your display name, colour and bio.</td><td>Until you change them or delete your account</td></tr>
+      <tr><td>Messages</td><td>The text, who sent it, when, whether it was edited, whether the other person has read it ("Seen"), and which message it replies to. So the person you're messaging can read it.</td><td>Until the sender deletes it, the admin removes it, the sender deletes their account, or sooner if the two of you set an auto-delete timer for that chat (see below)</td></tr>
+      <tr><td>Group chats</td><td>Group names, who is in each group, and the messages posted in them (same details as above), so members can talk together. People only become members after accepting an invite. The person who made a group can turn on slow mode, which is a setting stored on the group (how many seconds members wait between messages).</td><td>Until a message is deleted, you leave the group, or you delete your account. A group with nobody left is deleted.</td></tr>
+      <tr><td>Group invites</td><td>Which group you were invited to, who invited you, and whether the invite is waiting or you declined it. Until you accept, you can't see the group's messages and you are not on its member list. The person who made the group can see who has a waiting invite and can cancel it. If you decline, we keep that so you are not invited again.</td><td>Waiting invites are deleted after 30 days. Declined invites are kept until the group or either account is deleted. Accepting removes the invite and makes you a member.</td></tr>
+      <tr><td>Pinned chats</td><td>Which people (up to 3) and groups (up to 2) you pinned, so they stay at the top of your list on any device you sign in on. Only you can see them.</td><td>Until you unpin them or delete your account. Pins for deleted accounts or groups you have left are cleaned up daily.</td></tr>
+      <tr><td>Muted chats</td><td>Which people and groups you muted, so they stop sending you notifications and tab-title counts. Only you can see it.</td><td>Until you unmute them or delete your account. Mutes for deleted accounts or groups you have left are cleaned up daily.</td></tr>
+      <tr><td>Auto-delete timers</td><td>The timer (off, 1 hour, 24 hours, 7 days or 30 days) for a private chat, who last changed it and when. Both people in the chat can see and change it. While a timer is on, each new message gets a deletion time and is removed for both of you automatically (checked every 5 minutes). Messages sent before the timer was set are not affected. If a message is reported, a copy goes into the report and stays for the report's retention period even if the original is auto-deleted.</td><td>Until you change it or delete your account. Deleted messages may remain in Supabase backups for a short time.</td></tr>
+      <tr><td>Nicknames you give others</td><td>A private name you choose for another user, so you can recognise them. Only you can see it. The person is never told about it or shown it.</td><td>Until you remove it or either account is deleted</td></tr>
+      <tr><td>Reactions</td><td>Which message you reacted to and with which emoji, so people in that chat can see it.</td><td>Until you remove it, the message is deleted, or you delete your account</td></tr>
+      <tr><td>Message requests</td><td>Who first messaged whom, and whether the other person accepted or declined. Until you accept a request, the sender can't see whether you have read their message, and you only see their messages as a request.</td><td>Until either account is deleted</td></tr>
+      <tr><td>Who you've blocked</td><td>So blocked accounts stay out of your chat list.</td><td>Until you unblock them or delete your account</td></tr>
+      <tr><td>Typing</td><td>That you are typing to someone, so they can see "is typing". This is off by default: nothing is recorded unless you turn it on in Settings.</td><td>Deleted within a day</td></tr>
+      <tr><td>Online status</td><td>Shown to other users while you are connected. It is not stored.</td><td>Only while you are connected</td></tr>
+      <tr><td>Reports</td><td>Who made the report, who it is about, the message text and the reason (you pick a category such as bullying or self-harm, and can add details), so the admin can review it. Reports about self-harm, grooming or someone being in danger are marked urgent so they are read first. When reviewing, the admin may also see a few messages sent just before and after the reported one, to understand the context.</td><td>12 months after the report is made</td></tr>
+      <tr><td>Update requests</td><td>The text of a request you send for something to be added or fixed, who sent it, when, and whether it has been dealt with. The admin reads these. You can send one every 10 minutes.</td><td>12 months</td></tr>
+      <tr><td>Age confirmation</td><td>A yes/no record that you confirmed you are <span class="minAge">13</span> or over, and the date and time you confirmed it, kept with your account login. We do not ask for or store your birthday.</td><td>Until you delete your account</td></tr>
+      <tr><td>Warnings and bans</td><td>The wording of warnings sent by the admin and whether you have seen them, and whether an account is banned.</td><td>Warnings: 12 months. Bans: as long as the account exists.</td></tr>
+      <tr><td>Moderation log</td><td>A record of admin actions (warnings, bans, deleted messages, password resets) with details such as the warning wording or the first part of a deleted message. It exists so the admin can be accountable and deal with complaints.</td><td>12 months</td></tr>
+      <tr><td>Site banner</td><td>A short message from the admin shown to everyone at the top of the site. It contains no personal data. If you close a banner, that is remembered only in your own browser and is never sent to us.</td><td>The banner is removed when the admin clears it or it expires. Your dismissal stays until you clear your browser data.</td></tr>
+      <tr><td>IP address and device code, only at sign-up</td><td>To allow only one new account per hour from the same connection and device, to reduce spam accounts. Your IP address and a random code your browser makes for itself (kept in your own browser, with no link to your name) are combined into a one-way scrambled value, so the original IP address and code are not kept by us.</td><td>The scrambled value is deleted automatically after about an hour. The random code stays in your browser until you clear your browser data.</td></tr>
+      <tr><td>Access code</td><td>A code needed to open the site. When you enter it, it is checked by our server and is not stored there. Your browser remembers that you entered it (a yes flag, plus the code for this tab only) so you are not asked again each time. It is never linked to you.</td><td>Until you clear your browser data (the code copy ends when you close the tab).</td></tr>
+      <tr><td>Privacy blur and typing settings</td><td>Whether you turned on the option to blur message text until tapped, and whether you turned on the typing indicator. These are stored only in your own browser and are never sent to us.</td><td>Until you clear your browser data</td></tr>
+      <tr><td>Stay logged in on this device</td><td>If you tick "Stay logged in on this device" when you log in, your login session (the token Supabase gives your browser, never your password) is saved in your own browser so you are not asked to log in again. Nothing is saved unless you tick the box, and it is only ever sent to Supabase to keep you signed in. Settings shows the time you last signed in; Supabase already records that time for your account and we store nothing extra for it. "Log out on all devices" in Settings ends every saved login.</td><td>Until you log out, press "Stop staying logged in" in Settings, or clear your browser data</td></tr>
+      <tr><td>Notification setting</td><td>Whether you turned on desktop notifications. This is stored only in your own browser and is never sent to us.</td><td>Until you clear your browser data</td></tr>
+    </table>
+    <p class="muted">We don't ask for your real name, email address or phone number. We don't use your data for advertising or profiling, we don't sell it, and we don't use analytics or tracking. We don't set cookies ourselves: by default your login is kept in memory only, so you are signed out when you close or refresh the page. If you tick "Stay logged in on this device", your login is saved in your own browser instead (see the table above).</p>
+
+    <h2>Who can see your data</h2>
+    <ul>
+      <li><b>Other users.</b> Anyone with an account who knows your exact username can find you (usernames are generated randomly, there is no public list of users and no partial-name search, so people only find you if you give them your username), see your display name and avatar colour, read your bio by tapping your name, and send you a message request. You only receive their messages in your chat list once you accept; you can also decline, block people and report messages. Group chats can only invite you: you join, and other members can see you, only if you accept, and you can leave any time. Someone who sends you a message request or a group invite can see that it is waiting, and whether you accepted or declined a message request. People in a chat can see your messages, your reactions, whether you have read their messages, when you are typing, and whether you are online. Members of a group can see the group's messages and member list. Your bio is stored on your profile.</li>
+      <li><b>The admin.</b> The admin sees reports, and may see a few messages around a reported one. VOIDCHAT does not use end-to-end encryption, so the admin also has technical access to the database and could in principle read any message. The admin only looks at private messages to deal with reports, safety concerns or legal requests.</li>
+      <li class="pvCaptcha hidden"><b>Sign-up bot check.</b> When you open the Create account tab, a robot check from Cloudflare (Turnstile) loads. Cloudflare receives your IP address and some browser details to tell people from bots. This only happens on the sign-up screen. Please see Cloudflare's own privacy policy for what they keep.</li>
+      <li><b>Service providers.</b> Supabase provides our database, login system and live updates. Boomurl hosts the website. <span class="pvCdn">jsDelivr delivers the code library that VOIDCHAT uses to talk to Supabase. </span>They can see technical information such as your IP address when you visit. Please see their own privacy policies for what they keep.</li>
+    </ul>
+
+    <h2>Automatic checks</h2>
+    <p>Messages, group names, display names and bios containing words on the admin's banned-word list are blocked automatically, and sending a lot of messages, message requests or group invites very quickly is limited. You can send one report every 5 minutes and one update request every 10 minutes. These checks only stop a message from sending. Nobody is banned automatically, and no decision about you is made without a person being involved.</p>
+
+    <h2>Our legal basis</h2>
+    <p>We process your account, profile, messages, message requests, groups and invites, pinned chats, muted chats, auto-delete timers, nicknames, reactions, blocks, typing and online status because they are necessary to provide the chat service you asked to use. We process reports, warnings, bans, the moderation log and the sign-up IP check because we have a legitimate interest in keeping people safe and the service free of abuse and spam accounts<span class="pvCaptcha hidden"> (this includes the robot check on sign-up)</span>. You can object to this (see your rights below). We process update requests because we have a legitimate interest in improving the service based on what users ask for.</p>
+
+    <h2>Security and backups</h2>
+    <p>Connections are encrypted (HTTPS). Passwords are stored only as one-way scrambled values, so nobody can read them. Access to the database is limited by rules so you can only see your own data and the chats you are part of. Supabase keeps backups of its databases on its own schedule, so deleted data can remain in a backup for a short time until it rolls off. If we find out about a data breach that puts people at risk, we will tell the ICO within 72 hours and tell affected people where required.</p>
+
+    <h2>Children using VOIDCHAT</h2>
+    <p>VOIDCHAT is for people aged <span class="minAge">13</span> or over. When you sign up, or the first time you log in after we introduced this, you confirm that you meet this age. We can't check it ourselves, so if we learn that someone is younger, we will delete their account. A parent or guardian can email us to report this. We recognise VOIDCHAT may be used by people under 18. We collect only what is needed to run the chat, we don't ask for real names, emails or phone numbers, and we don't use advertising, profiling or location tracking. Anyone with an account can search for your username and send you a message request, but their messages only reach your chat list if you accept. Nobody can put you in a group chat unless you accept an invite. Please only accept people and groups you are comfortable with. You can decline or block anyone, and report any message from the message itself. A parent or guardian can contact us using the details above to ask questions or to have a child's account and data removed.</p>
+
+    <h2>Your rights</h2>
+    <ul>
+      <li><b>Be told how your data is used</b>, which is what this notice is for.</li>
+      <li><b>See your data.</b> Open Settings and press "Download my data" to get a copy straight away. It includes your profile, messages, groups, pins, nicknames and more. Reports about you and moderation records are not in the download: email us and we will send you those.</li>
+      <li><b>Correct it.</b> You can change your display name, bio and avatar colour any time in Settings, or ask us to fix anything else.</li>
+      <li><b>Delete it.</b> Open Settings and use "Delete my account". This removes your profile, messages, message requests, group invites, pinned chats, muted chats, auto-delete timers, nicknames you gave others, update requests, reactions, blocks and login straight away. Reports, warnings and moderation records that mention you may stay until their 12 months are up, because we may need them to deal with safety issues or complaints.</li>
+      <li><b>Restrict or object.</b> You can ask us to pause or stop using your data in certain ways, including the safety and moderation uses above.</li>
+      <li><b>Take it with you.</b> The download is a standard JSON file you can keep or reuse elsewhere. You can also ask us for your data by email.</li>
+    </ul>
+    <p>Contact us using the details above, or use "Report a privacy problem" in Settings. We will reply within one month.</p>
+
+    <h2>Questions and complaints</h2>
+    <p>If you are unhappy about how we have handled your data, contact us first: <span class="pvContact"></span>. We will acknowledge your complaint within 30 days, look into it, keep you updated, and tell you the outcome and what we did. If you are still not satisfied, you can complain to the UK's data protection regulator, the ICO, at <a href="https://ico.org.uk" target="_blank" rel="noopener">ico.org.uk</a>.</p>
+
+    <h2>Where data is stored</h2>
+    <p>Data is stored with Supabase in <span id="pvRegion"></span>. Supabase's privacy policy explains how data is protected if it is handled outside the UK.</p>
+
+    <h2>Changes to this notice</h2>
+    <p>If what we collect or do changes, we will update this page and its date.</p>
+  </div>
+<button id="privacyClose" type="button">Close</button></div></div>
+<div id="updatesOverlay" class="hidden"><div class="pwrap"><div style="font-size:24px;font-weight:900;letter-spacing:4px">VOID<span style="color:#9b6cff">CHAT</span></div>
+  <p class="muted">Update log, newest first. Tap an update to read about it.</p>
+  <div id="updRequest" class="hidden" style="margin:0 0 18px;padding:14px;border:1px solid #28283a;border-radius:12px;background:#11111b"><b>Request an update</b>
+   <p class="muted" style="margin:4px 0 8px;font-size:13px">Tell the site owner what you'd like added or fixed. You can send one request every 10 minutes.</p>
+   <textarea id="updReqText" maxlength="300" rows="3" placeholder="What would you like to see?" style="width:100%;padding:10px;border-radius:10px;border:1px solid #28283a;background:#0c0c14;color:#f3f0fa;resize:vertical"></textarea>
+   <button id="updReqSend" type="button" style="margin-top:8px;background:#9b6cff;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700">Send request</button>
+   <div id="updReqStatus" style="font-size:13px;min-height:18px;margin-top:6px"></div></div>
+  <div id="updRequestLogin" class="muted" style="margin:0 0 14px;font-size:13px">Log in to request an update.</div>
+  <div id="updatesList"></div>
+<button id="updatesClose" type="button">Close</button></div></div>
+<div id="ageGate" class="hidden" style="position:fixed;inset:0;z-index:10001;background:#09090f;display:flex;align-items:center;justify-content:center;padding:20px"><div style="max-width:440px;width:100%;background:#11111b;border:1px solid #28283a;border-radius:16px;padding:24px;color:#f3f0fa;line-height:1.5">
+  <div style="font-size:22px;font-weight:900;letter-spacing:4px">VOID<span style="color:#9b6cff">CHAT</span></div>
+  <p style="margin:14px 0 6px;font-weight:700">One quick question before you continue</p>
+  <p style="margin:0 0 14px;color:#c1b5d7;font-size:14px">VOIDCHAT is for people aged <span class="minAge">13</span> or over. We don't ask for your birthday, we just need you to confirm.</p>
+  <button id="ageYes" type="button" style="width:100%;background:#9b6cff;color:#fff;border-radius:10px;padding:12px;font-weight:700">I am <span class="minAge">13</span> or over</button>
+  <button id="ageNo" type="button" style="width:100%;margin-top:10px;background:transparent;border:1px solid #ff6b81;color:#ff6b81;border-radius:10px;padding:12px;font-weight:700">I am under <span class="minAge">13</span></button>
+  <div id="ageStatus" style="font-size:13px;min-height:18px;margin-top:10px"></div>
+  <button id="ageLogout" type="button" style="background:none;color:#9290a5;text-decoration:underline;font-size:12px;margin-top:4px">Log out</button>
+ </div></div>
+<div id="warnView" class="hidden" style="position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:20px"><div style="max-width:440px;width:100%;background:#11111b;border:1px solid #ff6b81;border-radius:16px;padding:24px;color:#f3f0fa;line-height:1.5"><div style="font-weight:900;letter-spacing:2px;color:#ff9ba9;margin-bottom:8px">WARNING FROM THE ADMIN</div><p id="warnText" style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 18px"></p><button id="warnOk" type="button" style="background:#9b6cff;color:#fff;border-radius:10px;padding:11px 18px;font-weight:700;width:100%">I understand</button></div></div>
+<div id="timerMenu" class="hidden" style="position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:20px"><div style="max-width:400px;width:100%;max-height:92vh;overflow:auto;background:#11111b;border:1px solid #28283a;border-radius:16px;padding:22px;color:#f3f0fa;line-height:1.5"><div style="font-weight:900;letter-spacing:2px;margin-bottom:6px">AUTO-DELETE MESSAGES</div><p style="font-size:13px;color:#9290a5;margin:0 0 14px">Messages sent from now on are deleted for both of you after this time. You both see the same setting and either of you can change it. Older messages are not affected.</p><div id="timerOpts"></div><div id="timerStatus" style="font-size:13px;min-height:18px;margin:4px 0 10px"></div><button id="timerClose" type="button" style="background:transparent;border:1px solid #28283a;color:#b6b2c9;border-radius:10px;padding:10px 16px;font-weight:700;width:100%">Close</button></div></div>
+<div id="usernameNotice" class="hidden" style="position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:20px"><div class="auth-card"><div class="brand">VOID<span>CHAT</span></div><div class="tag">Save your username</div><div id="newUsernameText" style="margin:16px 0;padding:14px;border-radius:12px;background:#0d0d14;border:1px solid #2a2840;text-align:center;font-size:24px;font-weight:800;word-break:break-all"></div><p class="note" style="margin-top:0">This is your username. You need it, with your password, to log in. There's no email reset, so save it now: take a screenshot, write it down, or let your browser save it.</p><button class="primary" id="copyUsernameBtn" type="button" style="width:100%;margin-bottom:8px">Copy username</button><button class="ghost" id="usernameSavedBtn" type="button" style="width:100%">I've saved it</button></div></div>
+<div id="groupCreate" class="hidden" style="position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:20px"><div style="max-width:440px;width:100%;max-height:92vh;overflow:auto;background:#11111b;border:1px solid #28283a;border-radius:16px;padding:22px;color:#f3f0fa;line-height:1.5"><div style="font-weight:900;letter-spacing:2px;margin-bottom:12px">NEW GROUP CHAT</div><label for="gcName" style="font-size:12px;color:#9290a5">GROUP NAME</label><input id="gcName" maxlength="30" autocomplete="off" style="width:100%;padding:11px;border-radius:10px;border:1px solid #28283a;background:#0c0c14;color:#f3f0fa;margin:4px 0 12px"><label for="gcNames" style="font-size:12px;color:#9290a5">ADD PEOPLE (PICK FROM THE LIST OR TYPE A USERNAME)</label><input id="gcNames" autocomplete="off" placeholder="alex, sam_22" style="width:100%;padding:11px;border-radius:10px;border:1px solid #28283a;background:#0c0c14;color:#f3f0fa;margin:4px 0 12px"><div id="gcStatus" style="font-size:13px;min-height:18px;margin-bottom:10px"></div><div style="display:flex;gap:8px"><button id="gcCreate" type="button" style="background:#9b6cff;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700">Create group</button><button id="gcCancel" type="button" style="background:transparent;border:1px solid #28283a;color:#b6b2c9;border-radius:10px;padding:10px 16px;font-weight:700">Cancel</button></div></div></div>
+<div id="profileOverlay" class="hidden" style="position:fixed;inset:0;z-index:9997;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:20px"><div style="max-width:360px;width:100%;background:#11111b;border:1px solid #28283a;border-radius:16px;padding:24px;color:#f3f0fa;text-align:center;line-height:1.5"><span id="pfAvatar" class="avatar" style="width:72px;height:72px;font-size:30px;margin:0 auto 10px"></span><div id="pfName" style="font-weight:900;font-size:20px;overflow-wrap:anywhere"></div><div id="pfHandle" style="font-size:13px;color:#9290a5;overflow-wrap:anywhere"></div><div id="pfOnline" style="font-size:12px;color:#8de2b8;min-height:16px"></div><div id="pfNickWrap" style="margin:14px 0 4px;text-align:left"><label for="pfNick" style="font-size:12px;color:#9290a5">YOUR NICKNAME FOR THEM (ONLY YOU CAN SEE THIS)</label><div style="display:flex;gap:8px;margin-top:4px"><input id="pfNick" maxlength="30" autocomplete="off" placeholder="Optional" style="flex:1;min-width:0;padding:10px;border-radius:10px;border:1px solid #28283a;background:#0c0c14;color:#f3f0fa"><button id="pfNickSave" type="button" style="background:#9b6cff;color:#fff;border-radius:10px;padding:8px 14px;font-weight:700">Save</button></div><button id="pfNickClear" type="button" style="background:none;color:#ff9ba9;font-size:12px;text-decoration:underline;margin-top:6px">Remove nickname</button><div id="pfNickStat" style="font-size:12px;min-height:16px;margin-top:4px"></div></div><div id="pfBio" style="margin:14px 0;color:#c1b5d7;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap"></div><button id="pfClose" type="button" style="background:transparent;border:1px solid #28283a;color:#b6b2c9;border-radius:10px;padding:10px 22px;font-weight:700">Close</button></div></div>
+<div id="groupPanel" class="hidden" style="position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:20px"><div style="max-width:440px;width:100%;max-height:92vh;overflow:auto;background:#11111b;border:1px solid #28283a;border-radius:16px;padding:22px;color:#f3f0fa;line-height:1.5"><div id="gpTitle" style="font-weight:900;letter-spacing:2px;overflow-wrap:anywhere"></div><div style="font-size:12px;color:#9290a5;margin-top:2px">MEMBERS</div><div id="gpMembers" style="max-height:38vh;overflow:auto;margin:8px 0 14px"></div><div id="gpRenameWrap" class="hidden" style="margin-bottom:14px"><label for="gpName" style="font-size:12px;color:#9290a5">GROUP NAME</label><div style="display:flex;gap:8px;margin-top:4px"><input id="gpName" maxlength="30" autocomplete="off" style="flex:1;min-width:0;padding:11px;border-radius:10px;border:1px solid #28283a;background:#0c0c14;color:#f3f0fa"><button id="gpRename" type="button" style="background:#9b6cff;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700">Rename</button></div></div><div id="gpSlowWrap" class="hidden" style="margin-bottom:14px"><label for="gpSlow" style="font-size:12px;color:#9290a5">SLOW MODE (MAKES MEMBERS WAIT BETWEEN MESSAGES)</label><div style="display:flex;gap:8px;margin-top:4px"><select id="gpSlow" style="flex:1;min-width:0;padding:11px;border-radius:10px;border:1px solid #28283a;background:#0c0c14;color:#f3f0fa"><option value="0">Off</option><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="300">5 minutes</option></select><button id="gpSlowSave" type="button" style="background:#9b6cff;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700">Save</button></div><div style="font-size:11px;color:#9290a5;margin-top:4px">You are never slowed down yourself.</div></div><div id="gpAddWrap"><label for="gpNames" style="font-size:12px;color:#9290a5">INVITE PEOPLE (PICK FROM THE LIST OR TYPE A USERNAME)</label><input id="gpNames" autocomplete="off" style="width:100%;padding:11px;border-radius:10px;border:1px solid #28283a;background:#0c0c14;color:#f3f0fa;margin:4px 0 12px"><button id="gpAdd" type="button" style="background:#9b6cff;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;margin-bottom:12px">Invite</button></div><div id="gpStatus" style="font-size:13px;min-height:18px;margin-bottom:10px"></div><div style="display:flex;gap:8px"><button id="gpLeave" type="button" style="background:transparent;border:1px solid #ff6b81;color:#ff6b81;border-radius:10px;padding:10px 16px;font-weight:700">Leave group</button><button id="gpClose" type="button" style="background:transparent;border:1px solid #28283a;color:#b6b2c9;border-radius:10px;padding:10px 16px;font-weight:700">Close</button></div></div></div>
+<script>
+(() => {
+const SUPABASE_URL = "https://jrttjrksbmuxupgvyokj.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_6q08jDtenMqXm6zQKNNjzw_hZ8NXg_T";
+// ===== PRIVACY NOTICE DETAILS: fill these in =====
+const PRIVACY_CONTACT_EMAIL = "";   // your contact email, e.g. "you@example.com"
+const PRIVACY_REGION = "Ireland (EU)";          // where your Supabase project is, e.g. "London (UK)" or "Ireland (EU)"
+const MIN_AGE = 13;
+// "I'm not a robot" check on sign-up (Cloudflare Turnstile). Leave empty to switch it off.
+// Only use this with the robot-check version of voidchat-signup-guard (voidchat-signup-guard-with-robot-check.ts).
+const TURNSTILE_SITE_KEY = "";   // robot check is OFF. To switch it back on later, put your Cloudflare site key (0x4AAAAAAGNdCNXXT7b7rokU) here and use the robot-check version of the function.
+// ==================================================
+const $ = id => document.getElementById(id);
+let supabaseClient, currentUser, myProfile, selectedUser = null, authMode = "login";
+let messageChannel = null, typingChannel = null, presenceChannel = null;
+let toastTimer, tempPassword="";
+let blockedIds = new Set();
+let onlineIds = new Set(), unreadIds = new Map(), lastPeople = [], lastPeopleIsSearch = false;
+let lastRows = [], editingId = null, pendingDeleteId = null;
+let typingTimer = null, lastTypingSent = 0;
+let reportTarget = null, replyingTo = null, stickBottom = false, prevUnread = null, reactionsMap = new Map(), pickerFor = null, reactBusy = 0;
+const REACTIONS = ["👍","❤️","😂","😮","😢","🙏"];
+let selectedGroup = null, myGroups = [], groupSigs = "", groupLatest = new Map(), groupUnread = new Map(), nameCache = new Map(), groupFirstLoad = true, gpCreator = null;
+const SWATCHES = ["#9b6cff","#52d69a","#ff647c","#5bb8ff","#ffb454","#ff7ad1","#6c8cff","#8f8f8f"];
+let selectedColor = SWATCHES[0];
+
+function toast(message) {
+  $("toast").textContent = message; $("toast").classList.remove("hidden");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>$("toast").classList.add("hidden"),3500);
+}
+function status(message, bad=true){$("authStatus").style.color=bad?"#ff9ba9":"#8de2b8";$("authStatus").textContent=message;}
+function cleanUsername(v){return v.trim().toLowerCase();}
+const NAME_ADJ=['calm', 'brave', 'quiet', 'swift', 'happy', 'lucky', 'sunny', 'misty', 'cosy', 'bold', 'bright', 'clever', 'gentle', 'jolly', 'kind', 'lively', 'mellow', 'merry', 'polite', 'proud', 'quick', 'silent', 'silver', 'snowy', 'steady', 'sturdy', 'wild', 'witty', 'zesty', 'azure', 'breezy', 'bubbly', 'cheery', 'cloudy', 'cool', 'crisp', 'dapper', 'dusty', 'eager', 'fuzzy', 'golden', 'grand', 'hardy', 'humble', 'icy', 'keen', 'light', 'little', 'loyal', 'lunar', 'magic', 'minty', 'nimble', 'plain', 'pretty', 'rapid', 'rosy', 'royal', 'rusty', 'shiny', 'sleepy', 'smooth', 'snug', 'soft', 'speedy', 'spry', 'stormy', 'sweet', 'tidy', 'tiny', 'toasty', 'velvet', 'vivid', 'warm', 'windy', 'wise', 'woolly', 'young', 'zippy'];
+const NAME_NOUN=['falcon', 'panda', 'koala', 'badger', 'beaver', 'bison', 'cactus', 'canyon', 'comet', 'dolphin', 'dragon', 'eagle', 'ember', 'feather', 'forest', 'fox', 'galaxy', 'garden', 'glacier', 'hedgehog', 'heron', 'jungle', 'kitten', 'lizard', 'maple', 'meadow', 'meteor', 'moon', 'mountain', 'mushroom', 'narwhal', 'nebula', 'oasis', 'orbit', 'owl', 'parrot', 'pebble', 'penguin', 'pine', 'planet', 'puffin', 'rabbit', 'raven', 'rocket', 'sailor', 'seal', 'shadow', 'sparrow', 'star', 'storm', 'sunset', 'tiger', 'tulip', 'turtle', 'valley', 'walrus', 'wolf', 'zebra', 'acorn', 'apple', 'arrow', 'bamboo', 'beacon', 'biscuit', 'bridge', 'candle', 'castle', 'clover', 'cookie', 'crystal', 'dune', 'flame', 'flute', 'harbor', 'jelly', 'ladder', 'lagoon', 'marble', 'muffin', 'noodle', 'pillow', 'pixel', 'pocket', 'pumpkin', 'puzzle', 'quartz', 'ribbon', 'teapot', 'thunder', 'tunnel', 'wagon', 'waffle', 'whistle', 'window'];
+const NAME_BAD_NUM=[13,14,18,69,88];
+function rnd(n){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n;}catch(_){return Math.floor(Math.random()*n);}}
+function genUsername(){let num;do{num=10+rnd(89);}while(NAME_BAD_NUM.indexOf(num)>=0);return NAME_ADJ[rnd(NAME_ADJ.length)]+NAME_NOUN[rnd(NAME_NOUN.length)]+num;}
+let signupName="", typedLogin="";
+function paintUsername(){
+ const u=$("username"), signup=authMode==="signup";
+ if(signup){ if(!u.readOnly)typedLogin=u.value; if(!signupName)signupName=genUsername(); u.value=signupName; }
+ else if(u.readOnly){ u.value=typedLogin; }
+ u.readOnly=signup; u.placeholder=signup?"":"your_username";
+ $("shuffleName").classList.toggle("hidden",!signup); $("usernameNote").classList.toggle("hidden",!signup);
+ $("usernameLabel").textContent=signup?"YOUR USERNAME (MADE FOR YOU)":"USERNAME";
+}
+
+function syntheticEmail(username){return cleanUsername(username)+"@accounts.voidchat.com";}
+async function signInAny(username,password){
+ let last,banned=null;
+ for(const suffix of ["@accounts.voidchat.com","@accounts.voidchat.example.com"]){
+  const r=await supabaseClient.auth.signInWithPassword({email:cleanUsername(username)+suffix,password});
+  if(!r.error) return r; last=r;
+  if(/banned/i.test(r.error.message||""))banned=r;
+ }
+ return banned||last;
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function timeLabel(s){return new Date(s).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});}
+function showAuth(){ setTitle("VOIDCHAT"); try{$("stayCheck").checked=false;}catch(_){} if(supabaseClient)loadLatestUpdate(); $("auth").classList.remove("hidden"); $("app").classList.add("hidden"); $("pwChange").classList.add("hidden"); $("settingsView").classList.add("hidden"); $("reportView").classList.add("hidden"); }
+function showApp(){ $("auth").classList.add("hidden"); $("pwChange").classList.add("hidden"); $("settingsView").classList.add("hidden"); $("reportView").classList.add("hidden"); $("app").classList.remove("hidden"); $("myName").textContent=dname(myProfile); $("myId").textContent=myProfile.id.slice(0,8).toUpperCase(); }
+
+let captchaToken="", captchaWidget=null, captchaLoading=false, captchaTimer=null;
+function captchaNote(msg,bad){const n=$("captchaNote"); if(!n)return; n.style.color=bad?"#ff9ba9":"#9290a5"; n.textContent=msg;}
+function captchaFail(msg){captchaNote(msg,true); status(msg);}
+function captchaErrorText(code){
+ code=String(code||"");
+ if(code==="110200")return "The robot check says this website's address isn't on the allowed list in your Cloudflare widget (error 110200).";
+ if(/^(110100|110110|400020|400070)$/.test(code))return "The robot check doesn't recognise this site's key (error "+code+").";
+ if(code==="200500")return "Something blocked the robot check from loading, such as an ad blocker or the page that hosts this site (error 200500).";
+ return "The robot check ran into a problem (error "+(code||"unknown")+"). Try again, or try another browser.";
+}
+function showCaptcha(on){
+ const row=$("captchaRow"); if(!TURNSTILE_SITE_KEY){row.classList.add("hidden");return;}
+ row.classList.toggle("hidden",!on); if(!on)return;
+ if(captchaWidget!==null)return;
+ captchaNote("Loading robot check...");
+ clearTimeout(captchaTimer);
+ captchaTimer=setTimeout(()=>{
+  if(!captchaToken&&!row.querySelector("iframe"))captchaFail("The robot check didn't appear. An ad blocker, a privacy setting, or the page that hosts this site may be blocking Cloudflare (challenges.cloudflare.com).");
+ },8000);
+ if(window.turnstile){renderCaptcha();return;}
+ if(captchaLoading)return; captchaLoading=true;
+ const sc=document.createElement("script"); sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; sc.async=true;
+ sc.onload=()=>{captchaLoading=false;renderCaptcha();};
+ sc.onerror=()=>{captchaLoading=false;captchaFail("Couldn't load the robot check. Check your connection, or turn off any blocker that stops challenges.cloudflare.com.");};
+ document.head.appendChild(sc);
+}
+function renderCaptcha(){
+ if(captchaWidget!==null||!window.turnstile)return;
+ try{
+  captchaWidget=window.turnstile.render("#captchaRow",{sitekey:TURNSTILE_SITE_KEY,theme:"dark",
+   callback:t=>{captchaToken=t;captchaNote(""); if(/robot check/i.test($("authStatus").textContent))status("");},
+   "expired-callback":()=>{captchaToken="";},
+   "error-callback":code=>{captchaToken="";captchaFail(captchaErrorText(code));}});
+  captchaNote("");
+ }catch(e){captchaFail("The robot check couldn't start: "+(e&&e.message?e.message:"unknown error")+".");}
+}
+function resetCaptcha(){captchaToken=""; try{if(window.turnstile&&captchaWidget!==null)window.turnstile.reset(captchaWidget);}catch(_){}}
+function setMode(mode){
+ authMode=mode; $("loginTab").classList.toggle("active",mode==="login"); $("signupTab").classList.toggle("active",mode==="signup");
+ $("authSubmit").textContent=mode==="login"?"Log in":"Create account"; $("ageRow").classList.toggle("hidden",mode!=="signup"); $("stayRow").classList.toggle("hidden",mode!=="login"); showCaptcha(mode==="signup"); $("password").autocomplete=mode==="login"?"current-password":"new-password"; status(""); paintUsername();
+}
+$("shuffleName").onclick=()=>{signupName=genUsername();paintUsername();};
+$("loginTab").onclick=()=>setMode("login"); $("signupTab").onclick=()=>setMode("signup");
+
+async function loadMyProfile(){
+ const {data,error}=await supabaseClient.from("profiles").select(PCOLS+",bio").eq("id",currentUser.id).single();
+ if(error) throw new Error("Your profile could not be loaded. Check that the setup SQL was run.");
+ myProfile=data;
+}
+async function loadBlocked(){
+ const {data,error}=await supabaseClient.from("blocked_users").select("blocked_id").eq("blocker_id",currentUser.id);
+ if(error){blockedIds=new Set();return;}
+ blockedIds=new Set((data||[]).map(r=>r.blocked_id));
+}
+let PCOLS="id,username,avatar_color", DN_OK=false;
+function dmSub(p){const t=p&&timers.get(p.id); const tt=t&&t.ttl?" \u00b7 Auto-delete: "+timerLabel(t.ttl):""; return (p&&(p.display_name||nick.has(p.id))?"@"+p.username+" \u00b7 Private conversation":"Private conversation")+tt;}
+let nick=new Map(), nickOk=true, nickVer=0;
+function dname(p){return (p&&(nick.get(p.id)||p.display_name||p.username))||"member";}
+function handleLine(p){return p&&(nick.has(p.id)||p.display_name)?"@"+p.username:"";}
+async function loadNicknames(){
+ if(!nickOk||!currentUser)return;
+ const v=nickVer;
+ const {data,error}=await supabaseClient.from("nicknames").select("target_id,nickname");
+ if(error){ if(error.code==="42P01"||/nicknames/.test(error.message||""))nickOk=false; return; }
+ if(v!==nickVer)return;
+ const m=new Map((data||[]).map(r=>[r.target_id,r.nickname]));
+ const changed=JSON.stringify([...m])!==JSON.stringify([...nick]);
+ nick=m; if(changed){nameCache=new Map();groupSigs="";}
+}
+async function probeDisplayNames(){
+ const {error}=await supabaseClient.from("profiles").select("display_name").limit(1);
+ DN_OK=!error; PCOLS=DN_OK?"id,username,avatar_color,display_name":"id,username,avatar_color";
+ $("displayField").style.display=DN_OK?"":"none";
+}
+function ageOk(user){return !!(user&&user.user_metadata&&user.user_metadata.age_confirmed===true);}
+function ageStat(m,bad){$("ageStatus").style.color=bad?"#ff9ba9":"#8de2b8";$("ageStatus").textContent=m;}
+let agePending=false;
+function showAgeGate(){
+ $("auth").classList.add("hidden"); $("app").classList.add("hidden"); $("pwChange").classList.add("hidden");
+ agePending=false; $("ageNo").textContent="I am under "+MIN_AGE; ageStat("");
+ $("ageGate").classList.remove("hidden");
+}
+$("ageYes").onclick=async()=>{
+ $("ageYes").disabled=true; ageStat("Saving...",false);
+ const {data,error}=await supabaseClient.auth.updateUser({data:{age_confirmed:true,age_confirmed_at:new Date().toISOString()}});
+ $("ageYes").disabled=false;
+ if(error||!data||!data.user){ageStat("Couldn't save that. Try again.",true);return;}
+ currentUser=data.user; $("ageGate").classList.add("hidden"); await enterApp();
+};
+$("ageNo").onclick=async()=>{
+ if(!agePending){agePending=true; $("ageNo").textContent="Click again: this deletes your account"; ageStat("VOIDCHAT is for people aged "+MIN_AGE+" or over, so your account will be deleted. Sorry.",true); setTimeout(()=>{if(agePending){agePending=false;$("ageNo").textContent="I am under "+MIN_AGE;}},8000); return;}
+ agePending=false; $("ageNo").disabled=true; ageStat("Deleting your account...",false);
+ try{
+  const {data:sess}=await supabaseClient.auth.getSession();
+  if(!sess||!sess.session)throw new Error("Your session expired. Log out and sign in again.");
+  const res=await fetch(SUPABASE_URL+"/functions/v1/voidchat-delete-account",{method:"POST",headers:{"Authorization":"Bearer "+sess.session.access_token,"apikey":SUPABASE_ANON_KEY}});
+  let d=null; try{d=await res.json();}catch(_){}
+  if(!res.ok)throw new Error((d&&d.error)||("Could not delete account (status "+res.status+")."));
+  forgetStay();await supabaseClient.auth.signOut(); currentUser=null; myProfile=null; $("ageGate").classList.add("hidden"); showAuth(); toast("Your account has been deleted.");
+ }catch(err){ageStat(err.message||"Could not delete the account.",true);}
+ $("ageNo").disabled=false; $("ageNo").textContent="I am under "+MIN_AGE;
+};
+$("ageLogout").onclick=async()=>{forgetStay();await supabaseClient.auth.signOut();currentUser=null;myProfile=null;$("ageGate").classList.add("hidden");showAuth();};
+async function enterApp(){
+ if(!ageOk(currentUser)){showAgeGate();return;}
+ await probeDisplayNames();
+ selectedGroup=null; myGroups=[]; groupSigs=""; groupLatest=new Map(); groupUnread=new Map(); nameCache=new Map(); groupFirstLoad=true; prevUnread=null;
+ await loadMyProfile(); await loadBlocked(); showApp(); showEmptyChat(); await loadPeople(); await loadGroups(); await loadMessages(); subscribeMessages(); subscribeTyping(); subscribePresence(); checkWarnings();
+}
+$("authForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!supabaseClient){status("Add your Supabase URL and anon key in the code first.");return;}
+ const username=$("username").value.trim(); let normalized=cleanUsername(username); const password=$("password").value;
+ if(!/^[A-Za-z0-9_]{3,20}$/.test(username)){status("Use 3–20 letters, numbers or underscores for your username.");return;}
+ if(password.length<8){status("Use a password with at least 8 characters.");return;}
+ if(authMode==="signup"&&!$("ageCheck").checked){status("Please confirm you are "+MIN_AGE+" or older to create an account.");return;}
+ if(authMode==="signup"&&TURNSTILE_SITE_KEY&&!captchaToken){status("Please tick the box to show you are not a robot.");return;}
+ $("authSubmit").disabled=true; status(authMode==="login"?"Logging in...":"Creating your account...",false);
+ setStay(authMode==="login"&&$("stayCheck").checked);
+ try{
+  if(authMode==="signup"){
+   let res, resData=null;
+   for(let attempt=0;;attempt++){
+    res=await fetch(SUPABASE_URL+"/functions/v1/voidchat-signup-guard",{
+     method:"POST",
+     headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY},
+     body:JSON.stringify({username:normalized,password,captcha_token:TURNSTILE_SITE_KEY?captchaToken:undefined,age_confirmed:true,device_id:deviceId(),access_code:accessCode})
+    });
+    resData=null; try{resData=await res.json();}catch(_){}
+    if(res.ok)break;
+    const em=(resData&&resData.error)||"";
+    if(attempt<2&&/\b(taken|exists|in use)\b/i.test(em)&&!/hour|limit|too many/i.test(em)){signupName=genUsername(); $("username").value=signupName; normalized=signupName; continue;}
+    throw new Error(em||("Could not create account (status "+res.status+")."));
+   }
+   const {data,error}=await signInAny(normalized,password);
+   if(error) throw new Error("Your account was created, but signing in failed. Try logging in.");
+   tempPassword=password;
+   let newUser=data.user; try{const up=await supabaseClient.auth.updateUser({data:{age_confirmed:true,age_confirmed_at:new Date().toISOString()}}); if(!up.error&&up.data&&up.data.user)newUser=up.data.user;}catch(_){}
+   showUsernameNotice(normalized);
+   await afterSignIn(newUser);
+  }else{
+   const {data,error}=await signInAny(normalized,password);
+   if(error) throw new Error(/banned/i.test(error.message||"")?"This account has been banned.":"Login failed. Check your username and password.");
+   tempPassword=password; await afterSignIn(data.user);
+  }
+ }catch(err){forgetStay(); status(err.message||"Something went wrong."); if(authMode==="signup")resetCaptcha();}
+ finally{$("authSubmit").disabled=false;}
+});
+
+let bannerTimer=null;
+function bannerDismissed(id){try{return localStorage.getItem("voidchat_banner_dismissed")===String(id);}catch(_){return false;}}
+async function loadBanner(){
+ try{
+  if(!supabaseClient)return;
+  const box=$("siteBanner"); if(!box)return;
+  const {data,error}=await supabaseClient.from("site_banner").select("id,message,level,expires_at").order("id",{ascending:false}).limit(1);
+  if(error||!data||!data.length){box.classList.add("hidden");return;}
+  const b=data[0];
+  if((b.expires_at&&new Date(b.expires_at)<new Date())||bannerDismissed(b.id)){box.classList.add("hidden");return;}
+  box.className=b.level==="warning"?"warning":"";
+  box.innerHTML='<span>'+escapeHTML(b.message)+'</span><button type="button" aria-label="Dismiss" title="Dismiss">\u00d7</button>';
+  box.querySelector("button").onclick=()=>{try{localStorage.setItem("voidchat_banner_dismissed",String(b.id));}catch(_){} box.classList.add("hidden");};
+ }catch(_){}
+}
+async function loadLatestUpdate(){
+ try{
+  const {data}=await supabaseClient.from("site_updates").select("title,body,created_at").order("created_at",{ascending:false}).limit(1);
+  const box=$("latestUpdate"); if(!box)return;
+  if(!data||!data.length){box.classList.add("hidden");return;}
+  const u=data[0];
+  box.innerHTML='<div class="uh"><span>LATEST UPDATE</span><span>'+escapeHTML(new Date(u.created_at).toLocaleDateString([], {day:"numeric",month:"short",year:"numeric"}))+'</span></div><b>'+escapeHTML(u.title)+'</b>'+escapeHTML(u.body)+'<a href="#" class="allUpd" data-open-updates="1">See all updates</a>';
+  box.classList.remove("hidden");
+ }catch(_){}
+}
+function notifySupported(){return typeof Notification!=="undefined";}
+let accessCode="";
+function gatePassed(){try{return localStorage.getItem("voidchat_gate")==="1";}catch(_){return false;}}
+function initGate(){
+ const g=$("gate"); if(!g)return;
+ try{const s=sessionStorage.getItem("voidchat_code"); if(s)accessCode=s;}catch(_){}
+ if(gatePassed()&&accessCode){g.classList.add("hidden");return;}
+ g.classList.remove("hidden");
+ const go=async()=>{
+  const v=$("gateCode").value.trim(); if(!v)return;
+  $("gateBtn").disabled=true; $("gateMsg").textContent="Checking...";
+  try{
+   const res=await fetch(SUPABASE_URL+"/functions/v1/voidchat-signup-guard",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY},body:JSON.stringify({action:"check_code",access_code:v})});
+   if(res.ok){accessCode=v; try{localStorage.setItem("voidchat_gate","1");sessionStorage.setItem("voidchat_code",v);}catch(_){} g.classList.add("hidden"); $("gateCode").value="";}
+   else $("gateMsg").textContent=res.status===403?"That code isn't right.":"Couldn't check the code. Try again.";
+  }catch(_){$("gateMsg").textContent="Couldn't reach the server. Try again.";}
+  $("gateBtn").disabled=false;
+ };
+ $("gateBtn").onclick=go; $("gateCode").onkeydown=e=>{if(e.key==="Enter")go();};
+}
+function deviceId(){
+ try{let d=localStorage.getItem("voidchat_device"); if(!d||!/^[A-Za-z0-9-]{16,64}$/.test(d)){d=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)+"0000000000000000").replace(/[^A-Za-z0-9-]/g,"").slice(0,36); localStorage.setItem("voidchat_device",d);} return d;}catch(_){return "";}
+}
+function typingOn(){try{return localStorage.getItem("voidchat_typing")==="1";}catch(_){return false;}}
+function applyTyping(){const b=$("typingBtn"); if(b)b.textContent=typingOn()?"Turn off typing indicator":"Turn on typing indicator";}
+const revealed=new Set();
+function blurOn(){try{return localStorage.getItem("voidchat_blur")==="1";}catch(_){return false;}}
+function applyBlur(){document.body.classList.toggle("blurMsgs",blurOn()); const b=$("blurBtn"); if(b)b.textContent=blurOn()?"Turn off privacy blur":"Turn on privacy blur";}
+function reblurAll(){revealed.clear();document.querySelectorAll(".bubble.rev").forEach(e=>{if(e.dataset.mid)e.classList.remove("rev");});}
+applyBlur(); applyTyping();
+$("typingBtn").onclick=()=>{try{localStorage.setItem("voidchat_typing",typingOn()?"0":"1");}catch(_){} applyTyping(); toast(typingOn()?"People you chat with can now see when you are typing.":"Typing indicator is off. Nobody sees when you are typing.");};
+$("blurBtn").onclick=()=>{try{localStorage.setItem("voidchat_blur",blurOn()?"0":"1");}catch(_){} reblurAll(); applyBlur();};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)reblurAll();});
+window.addEventListener("blur",reblurAll);
+function notifyPref(){try{return localStorage.getItem("voidchat_notify")==="1";}catch(_){return false;}}
+function setNotifyPref(v){try{localStorage.setItem("voidchat_notify",v?"1":"0");}catch(_){}}
+function notifyActive(){return notifySupported()&&Notification.permission==="granted"&&notifyPref();}
+function sendNotify(body,tag,onclick){
+ if(!notifyActive()||tabActive())return;
+ try{
+  const n=new Notification("VOIDCHAT",{body,tag,renotify:true});
+  n.onclick=()=>{window.focus();n.close();try{if(onclick)onclick();}catch(_){}};
+ }catch(_){}
+}
+function notifyStat(msg,bad=true){$("notifyStatus").style.color=bad?"#ff9ba9":"#8de2b8";$("notifyStatus").textContent=msg;}
+function renderNotifyUI(){
+ const b=$("notifyBtn");
+ if(!notifySupported()){b.disabled=true;b.textContent="Not supported in this browser";return;}
+ b.disabled=false;
+ if(Notification.permission==="denied"){b.textContent="Turn on desktop notifications";notifyStat("Notifications are blocked for this site. Allow them in your browser's site settings, then try again.");return;}
+ b.textContent=notifyActive()?"Turn off desktop notifications":"Turn on desktop notifications";
+ notifyStat(notifyActive()?"On. You'll get a pop-up when a message arrives and this tab isn't in front.":"",false);
+}
+function tabActive(){return !document.hidden && document.hasFocus();}
+function onBecameActive(){
+ if(!currentUser||!tabActive())return;
+ if(selectedGroup){ if(groupUnread.delete(selectedGroup.id))renderGroupsList(); loadGroupMessages(true,true); }
+ else if(selectedUser){ loadMessages(); }
+}
+function badgeHTML(n,muteKind,muteId){return n?'<span class="badge'+(muteKind&&isMuted(muteKind,muteId)?" muted":"")+'">'+(n>99?"99+":n)+'</span>':"";}
+function setTitle(t){document.title=t;try{if(window.top&&window.top!==window)window.top.document.title=t;}catch(_){}}
+let reqRows=[], prevRequests=null, reqTableOk=true;
+function reqState(id){
+ let st="accepted",rank=0;
+ const rk={accepted:5,in_pending:4,out_pending:3,out_declined:2,in_declined:1};
+ reqRows.forEach(r=>{
+  let k=null;
+  if(r.from_id===id&&r.to_id===currentUser.id)k=r.status==="accepted"?"accepted":"in_"+r.status;
+  else if(r.to_id===id&&r.from_id===currentUser.id)k=r.status==="accepted"?"accepted":"out_"+r.status;
+  if(k&&rk[k]>rank){rank=rk[k];st=k;}
+ });
+ return st;
+}
+function hiddenFromList(id){const s=reqState(id);return s==="in_pending"||s==="in_declined";}
+function applyChatMode(){ syncMobile();
+ updatePinBtn(); syncTitleTap();
+ const bar=$("reqBar"); if(!selectedUser){if(!selectedInvite)bar.classList.add("hidden");return;}
+ const st=reqState(selectedUser.id), input=$("messageInput");
+ bar.classList.add("hidden"); input.disabled=false; $("sendBtn").disabled=false; input.placeholder="Write a message...";
+ if(st==="in_pending"){
+  bar.classList.remove("hidden"); $("reqText").textContent=dname(selectedUser)+" wants to message you. They can't see whether you've read it until you accept.";
+  $("reqAccept").style.display=""; $("reqDecline").style.display="";
+  input.disabled=true; $("sendBtn").disabled=true; input.placeholder="Accept the request to reply";
+ }else if(st==="in_declined"){
+  bar.classList.remove("hidden"); $("reqText").textContent="You declined "+dname(selectedUser)+"'s request.";
+  $("reqAccept").style.display=""; $("reqDecline").style.display="none";
+  input.disabled=true; $("sendBtn").disabled=true; input.placeholder="Accept the request to reply";
+ }else if(st==="out_pending"){
+  bar.classList.remove("hidden"); $("reqText").textContent="Message request sent. You can send more once "+dname(selectedUser)+" accepts.";
+  $("reqAccept").style.display="none"; $("reqDecline").style.display="none";
+  input.disabled=true; $("sendBtn").disabled=true; input.placeholder="Waiting for them to accept";
+ }else if(st==="out_declined"){
+  bar.classList.remove("hidden"); $("reqText").textContent=dname(selectedUser)+" isn't accepting messages from you.";
+  $("reqAccept").style.display="none"; $("reqDecline").style.display="none";
+  input.disabled=true; $("sendBtn").disabled=true; input.placeholder="You can't message this person";
+ }
+}
+async function answerRequest(status){
+ if(!selectedUser)return; const id=selectedUser.id;
+ const {error}=await supabaseClient.from("message_requests").update({status}).eq("from_id",id).eq("to_id",currentUser.id);
+ if(error){toast("Couldn't update the request.");return;}
+ reqRows.forEach(r=>{if(r.from_id===id&&r.to_id===currentUser.id)r.status=status;});
+ if(status==="declined"){showEmptyChat();await loadPeople();return;}
+ applyChatMode(); await loadMessages(); await loadPeople();
+}
+$("reqAccept").onclick=()=>selectedInvite?answerInvite(true):answerRequest("accepted");
+$("reqDecline").onclick=()=>selectedInvite?answerInvite(false):answerRequest("declined");
+function renderRequests(){
+ const box=$("requests"); box.innerHTML="";
+ const pend=lastPeople.filter(p=>reqState(p.id)==="in_pending");
+ $("requestsWrap").classList.toggle("hidden",!pend.length);
+ pend.forEach(person=>{
+  const btn=document.createElement("button");btn.className="user"+(selectedUser?.id===person.id?" selected":"");btn.dataset.id=person.id;
+  btn.innerHTML=`<span class="avatarWrap"><span class="avatar"${avatarStyle(person.avatar_color)}>${escapeHTML(dname(person)[0].toUpperCase())}</span></span><span class="user-info"><b>${escapeHTML(dname(person))}</b><small>${escapeHTML(handleLine(person)||"Wants to message you")}</small></span>`;
+  btn.onclick=()=>chooseUser(person);box.appendChild(btn);
+ });
+}
+let inviteRows=[], prevInvites=null, invitesOk=true, selectedInvite=null;
+async function loadInvites(){
+ if(!invitesOk||!currentUser)return;
+ const {data,error}=await supabaseClient.from("group_invites").select("id,group_id,group_name,from_id,status").eq("to_id",currentUser.id).eq("status","pending").order("id");
+ if(error){ if(error.code==="42P01"||/group_invites/.test(error.message||""))invitesOk=false; return; }
+ let rows=data||[];
+ const ids=[...new Set(rows.map(r=>r.from_id))];
+ let names=new Map();
+ if(ids.length){const {data:ps}=await supabaseClient.from("profiles").select(PCOLS).in("id",ids); names=new Map((ps||[]).map(x=>[x.id,dname(x)]));}
+ rows=rows.filter(r=>!blockedIds.has(r.from_id)).map(r=>({...r,from_name:names.get(r.from_id)||"someone"}));
+ inviteRows=rows;
+ if(prevInvites!==null&&rows.length>prevInvites)sendNotify("You have a new group invite","grp-invite",()=>{});
+ prevInvites=rows.length;
+ if(selectedInvite&&!rows.some(r=>r.id===selectedInvite.id))showEmptyChat();
+ renderInvites(); updateTitle();
+}
+function renderInvites(){
+ const box=$("invites"); box.innerHTML="";
+ $("invitesWrap").classList.toggle("hidden",!inviteRows.length);
+ inviteRows.forEach(inv=>{
+  const btn=document.createElement("button");btn.className="user"+(selectedInvite&&selectedInvite.id===inv.id?" selected":"");
+  btn.innerHTML=`<span class="avatarWrap"><span class="avatar" style="background:#4a3a7a">${escapeHTML((inv.group_name||"#")[0].toUpperCase())}</span></span><span class="user-info"><b>${escapeHTML(inv.group_name)}</b><small>Invited by ${escapeHTML(inv.from_name)}</small></span>`;
+  btn.title=inv.group_name; btn.onclick=()=>chooseInvite(inv); box.appendChild(btn);
+ });
+}
+function chooseInvite(inv){
+ showEmptyChat(); selectedInvite=inv;
+ $("chatTitle").textContent=inv.group_name; $("chatSub").textContent="Group invite";
+ $("chat").innerHTML='<div style="padding:24px;color:#9290a5;font-size:14px;line-height:1.5">'+escapeHTML(inv.from_name)+' invited you to join this group chat. You can\'t see its messages, and members can\'t see you, unless you accept.</div>';
+ $("reqText").textContent=inv.from_name+" invited you to join \""+inv.group_name+"\".";
+ $("reqAccept").style.display=""; $("reqDecline").style.display="";
+ $("reqBar").classList.remove("hidden"); renderInvites();
+}
+async function answerInvite(accept){
+ const inv=selectedInvite; if(!inv)return;
+ const out=await callGroups({action:accept?"accept_invite":"decline_invite",invite_id:inv.id});
+ if(!out.ok){toast(out.error);await loadInvites();return;}
+ selectedInvite=null; inviteRows=inviteRows.filter(r=>r.id!==inv.id); renderInvites();
+ if(!accept){showEmptyChat();await loadInvites();return;}
+ await loadGroups(); await loadInvites();
+ const g=myGroups.find(x=>x.id===inv.group_id)||(out.data&&out.data.group);
+ if(g)chooseGroup(g);
+}
+let muted={dm:new Set(),group:new Set()}, mutedOk=true, muteVer=0;
+function isMuted(kind,id){return muted[kind].has(String(id));}
+async function loadMuted(){
+ if(!mutedOk||!currentUser)return;
+ const v=muteVer;
+ const {data,error}=await supabaseClient.from("muted_chats").select("kind,target");
+ if(error){ if(error.code==="42P01"||/muted_chats/.test(error.message||""))mutedOk=false; return; }
+ if(v!==muteVer)return;
+ const m={dm:new Set(),group:new Set()}; (data||[]).forEach(r=>{if(m[r.kind])m[r.kind].add(r.target);}); muted=m;
+ updateMuteBtn();
+}
+function updateMuteBtn(){
+ const t=currentPinTarget(), b=$("muteBtn");
+ if(!t||!mutedOk){b.disabled=true;b.textContent="Mute";return;}
+ b.disabled=false; b.textContent=isMuted(t.kind,t.target)?"Unmute":"Mute";
+}
+$("muteBtn").onclick=async()=>{
+ const t=currentPinTarget(); if(!t)return;
+ const was=new Set(muted[t.kind]), on=was.has(t.target);
+ $("muteBtn").disabled=true; muteVer++;
+ if(on)muted[t.kind].delete(t.target); else muted[t.kind].add(t.target);
+ renderPeopleList(); renderGroupsList(); updateMuteBtn(); updateTitle();
+ const q=on?supabaseClient.from("muted_chats").delete().eq("kind",t.kind).eq("target",t.target):supabaseClient.from("muted_chats").insert({kind:t.kind,target:t.target});
+ const {error}=await q; muteVer++;
+ if(error){muted[t.kind]=was;toast("Couldn't update that. Try again.");}
+ else toast(on?"Unmuted.":"Muted. You won't get notifications or title counts from it.");
+ renderPeopleList(); renderGroupsList(); updateMuteBtn(); updateTitle();
+};
+let pins={dm:[],group:[]}, pinsOk=true, pinVer=0;
+async function loadPins(){
+ if(!pinsOk||!currentUser)return;
+ const v=pinVer;
+ const {data,error}=await supabaseClient.from("pinned_chats").select("kind,target").order("created_at");
+ if(error){ if(error.code==="42P01"||/pinned_chats/.test(error.message||""))pinsOk=false; return; }
+ if(v!==pinVer)return;
+ const p={dm:[],group:[]}; (data||[]).forEach(r=>{if(p[r.kind])p[r.kind].push(r.target);}); pins=p;
+ updatePinBtn();
+}
+function pinRank(kind,id){const i=pins[kind].indexOf(String(id));return i<0?99:i;}
+function currentPinTarget(){
+ if(selectedGroup)return {kind:"group",target:String(selectedGroup.id)};
+ if(selectedUser&&!hiddenFromList(selectedUser.id))return {kind:"dm",target:selectedUser.id};
+ return null;
+}
+const TIMER_OPTS=[[0,"Off"],[3600,"1 hour"],[86400,"24 hours"],[604800,"7 days"],[2592000,"30 days"]];
+const TIMER_SHORT={3600:"1h",86400:"24h",604800:"7d",2592000:"30d"};
+let timers=new Map(), timerOk=true, timerVer=0, timersLoaded=false, TIMER_COL_OK=true;
+function timerLabel(s){const o=TIMER_OPTS.find(x=>x[0]===s);return o?o[1]:"Off";}
+async function loadTimers(){
+ if(!timerOk||!currentUser)return;
+ const v=timerVer;
+ const {data,error}=await supabaseClient.from("chat_timers").select("user_low,user_high,ttl_seconds,updated_by");
+ if(error){ if(error.code==="42P01"||/chat_timers/.test(error.message||""))timerOk=false; updateTimerBtn(); return; }
+ if(v!==timerVer)return;
+ const m=new Map(); (data||[]).forEach(r=>{const other=r.user_low===currentUser.id?r.user_high:r.user_low; m.set(other,{ttl:r.ttl_seconds,by:r.updated_by});});
+ if(timersLoaded&&selectedUser&&!selectedGroup){const a=timers.get(selectedUser.id), b=m.get(selectedUser.id);
+  if(b&&b.by!==currentUser.id&&(a?a.ttl:0)!==b.ttl)toast(dname(selectedUser)+" set auto-delete to: "+timerLabel(b.ttl)+".");}
+ timers=m; timersLoaded=true; updateTimerBtn();
+ if(selectedUser&&!selectedGroup)$("chatSub").textContent=dmSub(selectedUser);
+}
+function updateTimerBtn(){
+ const t=currentPinTarget(), b=$("timerBtn");
+ if(!t||t.kind!=="dm"||!timerOk||!selectedUser||selectedGroup){b.disabled=true;b.textContent="Timer";return;}
+ const c=timers.get(selectedUser.id); b.disabled=false; b.textContent=c&&c.ttl?"Timer \u00b7 "+TIMER_SHORT[c.ttl]:"Timer";
+}
+function openTimerMenu(){
+ if(!selectedUser)return; const cur=(timers.get(selectedUser.id)||{ttl:0}).ttl, box=$("timerOpts"); box.innerHTML="";
+ TIMER_OPTS.forEach(([sec,label])=>{const b=document.createElement("button");b.type="button";b.className="tmOpt"+(sec===cur?" on":"");b.textContent=label+(sec===cur?"  \u2713":"");b.onclick=()=>setTimer(sec);box.appendChild(b);});
+ $("timerStatus").textContent=""; $("timerMenu").classList.remove("hidden");
+}
+async function setTimer(sec){
+ const u=selectedUser; if(!u)return; timerVer++;
+ const {error}=await supabaseClient.rpc("voidchat_set_timer",{other:u.id,ttl:sec}); timerVer++;
+ if(error){const m=error.message||""; $("timerStatus").style.color="#ff9ba9"; $("timerStatus").textContent=/voidchat_set_timer|schema cache|does not exist/.test(m)?"Auto-delete isn't switched on yet. The site owner needs to run chat-timers-setup.sql.":(m||"Couldn't change the timer.");return;}
+ timers.set(u.id,{ttl:sec,by:currentUser.id}); $("timerMenu").classList.add("hidden"); updateTimerBtn();
+ if(selectedUser&&selectedUser.id===u.id)$("chatSub").textContent=dmSub(u);
+ toast(sec?"Messages sent from now on will delete after "+timerLabel(sec)+" for both of you.":"Auto-delete is off for new messages.");
+}
+$("timerBtn").onclick=openTimerMenu;
+$("timerClose").onclick=()=>$("timerMenu").classList.add("hidden");
+const EMOJI_SETS=[["SMILEYS","\u{1F600} \u{1F603} \u{1F604} \u{1F601} \u{1F606} \u{1F605} \u{1F602} \u{1F923} \u{1F642} \u{1F609} \u{1F60A} \u{1F607} \u{1F970} \u{1F60D} \u{1F618} \u{1F60B} \u{1F61B} \u{1F61C} \u{1F92A} \u{1F60E} \u{1F913} \u{1F973} \u{1F60F} \u{1F612} \u{1F644} \u{1F614} \u{1F622} \u{1F62D} \u{1F624} \u{1F620} \u{1F621} \u{1F631} \u{1F628} \u{1F633} \u{1F975} \u{1F976} \u{1F634} \u{1F915} \u{1F917} \u{1F914} \u{1FAE1} \u{1F910} \u{1F636} \u{1F62C} \u{1F972} \u{1F979}"],["HANDS","\u{1F44D} \u{1F44E} \u{1F44F} \u{1F64C} \u{1F64F} \u{1F91D} \u{1F44B} \u{1F91A} \u270C\uFE0F \u{1F91E} \u{1F91F} \u{1F918} \u{1F44C} \u{1F90C} \u{1F449} \u{1F446} \u{1F448} \u{1F447} \u{1F4AA} \u{1F44A} \u270A \u{1F91B} \u{1FAF6}"],["HEARTS","\u2764\uFE0F \u{1F9E1} \u{1F49B} \u{1F49A} \u{1F499} \u{1F49C} \u{1F5A4} \u{1F90D} \u{1F494} \u2763\uFE0F \u{1F495} \u{1F496} \u{1F497} \u{1F498} \u{1F49E} \u{1F525} \u2728 \u{1F4AF} \u{1F389} \u{1F38A}"],["ANIMALS","\u{1F436} \u{1F431} \u{1F42D} \u{1F439} \u{1F430} \u{1F98A} \u{1F43B} \u{1F43C} \u{1F428} \u{1F42F} \u{1F981} \u{1F42E} \u{1F437} \u{1F438} \u{1F435} \u{1F414} \u{1F427} \u{1F426} \u{1F984} \u{1F41D} \u{1F98B} \u{1F422} \u{1F419} \u{1F42C} \u{1F988}"],["FOOD","\u{1F34E} \u{1F34C} \u{1F349} \u{1F353} \u{1F352} \u{1F355} \u{1F354} \u{1F35F} \u{1F32E} \u{1F32F} \u{1F37F} \u{1F366} \u{1F369} \u{1F36A} \u{1F382} \u{1F36B} \u2615 \u{1F37A} \u{1F964}"],["FUN","\u26BD \u{1F3C0} \u{1F3AE} \u{1F3A7} \u{1F3B5} \u{1F3AC} \u{1F4F1} \u{1F4BB} \u{1F680} \u{1F319} \u2B50 \u{1F308} \u2600\uFE0F \u2601\uFE0F \u26A1 \u2744\uFE0F \u{1F30D} \u{1F381} \u{1F4A1} \u{1F4A4} \u{1F4A9} \u{1F47B} \u{1F480} \u{1F916} \u{1F47D}"]];
+(function(){
+ const panel=$("emojiPanel"); let built=false;
+ function build(){ if(built)return; built=true;
+  EMOJI_SETS.forEach(([h,list])=>{const t=document.createElement("div");t.className="eh";t.textContent=h;panel.appendChild(t);const g=document.createElement("div");g.className="eg";
+   list.split(" ").forEach(e=>{const b=document.createElement("button");b.type="button";b.textContent=e;b.setAttribute("aria-label","Insert "+e);b.onclick=()=>insertEmoji(e);g.appendChild(b);});panel.appendChild(g);});
+ }
+ function insertEmoji(e){
+  const inp=$("messageInput"); if(inp.disabled)return;
+  if(inp.value.length+e.length>(inp.maxLength>0?inp.maxLength:2000))return;
+  const a=inp.selectionStart==null?inp.value.length:inp.selectionStart, z=inp.selectionEnd==null?a:inp.selectionEnd;
+  inp.setRangeText(e,a,z,"end"); inp.focus(); inp.dispatchEvent(new Event("input",{bubbles:true}));
+ }
+ $("emojiBtn").onclick=ev=>{ev.stopPropagation(); if($("messageInput").disabled){toast("Open a chat first.");return;} build(); panel.classList.toggle("hidden");};
+ document.addEventListener("click",ev=>{if(!panel.classList.contains("hidden")&&!panel.contains(ev.target)&&ev.target!==$("emojiBtn"))panel.classList.add("hidden");});
+ document.addEventListener("keydown",ev=>{if(ev.key==="Escape")panel.classList.add("hidden");});
+ $("messageForm").addEventListener("submit",()=>panel.classList.add("hidden"));
+})();
+let mobWasChat=false;
+function syncMobile(){
+ const open=!!(selectedUser||selectedGroup||selectedInvite);
+ const app=$("app"); if(!app)return;
+ app.classList.toggle("mobChat",open);
+ if(open&&!mobWasChat){try{if(window.matchMedia("(max-width:700px)").matches)history.pushState({vcChat:1},"");}catch(_){}}
+ mobWasChat=open;
+}
+$("backBtn").onclick=()=>{try{if(history.state&&history.state.vcChat){history.back();return;}}catch(_){} showEmptyChat();renderPeopleList();renderGroupsList();syncMobile();};
+window.addEventListener("popstate",()=>{ if(selectedUser||selectedGroup||selectedInvite){showEmptyChat();renderPeopleList();renderGroupsList();} mobWasChat=false; syncMobile(); });
+function updatePinBtn(){
+ syncMobile(); updateMuteBtn(); updateTimerBtn();
+ const t=currentPinTarget(), b=$("pinBtn");
+ if(!t||!pinsOk){b.disabled=true;b.textContent="Pin";return;}
+ b.disabled=false; b.textContent=pins[t.kind].includes(t.target)?"Unpin":"Pin";
+}
+$("pinBtn").onclick=async()=>{
+ const t=currentPinTarget(); if(!t)return;
+ const was=pins[t.kind].slice(), on=was.includes(t.target);
+ $("pinBtn").disabled=true; pinVer++;
+ pins[t.kind]=on?was.filter(x=>x!==t.target):was.concat(t.target);
+ renderPeopleList(); renderGroupsList(); updatePinBtn();
+ const q=on?supabaseClient.from("pinned_chats").delete().eq("kind",t.kind).eq("target",t.target):supabaseClient.from("pinned_chats").insert({kind:t.kind,target:t.target});
+ const {error}=await q; pinVer++;
+ if(error){pins[t.kind]=was;toast(error.message&&/pin up to/.test(error.message)?error.message:"Couldn't update your pins.");}
+ renderPeopleList(); renderGroupsList(); updatePinBtn();
+};
+let pfToken=0, pfPerson=null;
+function paintProfileHead(){
+ const p=pfPerson; if(!p)return;
+ $("pfName").textContent=dname(p); $("pfHandle").textContent=handleLine(p)+(nick.has(p.id)&&p.display_name?" \u00b7 calls themselves "+p.display_name:"");
+ $("pfAvatar").textContent=dname(p)[0].toUpperCase(); if(document.activeElement!==$("pfNick"))$("pfNick").value=nick.get(p.id)||""; $("pfNickClear").style.display=nick.has(p.id)?"":"none";
+}
+async function openProfile(id,username,color,display){
+ const tok=++pfToken; pfPerson={id,username,display_name:display||null};
+ $("pfNickWrap").style.display=(nickOk&&id!==currentUser.id)?"":"none"; $("pfNickStat").textContent="";
+ paintProfileHead(); $("pfBio").textContent="Loading..."; $("pfOnline").textContent=onlineIds.has(id)?"Online now":"";
+ const av=$("pfAvatar"); av.style.background=color||""; 
+ $("profileOverlay").classList.remove("hidden");
+ const {data,error}=await supabaseClient.from("profiles").select(PCOLS+",bio").eq("id",id).maybeSingle();
+ if(!$("profileOverlay").classList.contains("hidden")&&tok===pfToken){
+  if(error||!data){$("pfBio").textContent="Couldn't load this profile.";return;}
+  if(data.avatar_color)av.style.background=data.avatar_color;
+  pfPerson={id:data.id,username:data.username,display_name:data.display_name||null}; paintProfileHead();
+  $("pfBio").textContent=(data.bio||"").trim()||"No bio yet.";
+ }
+}
+function refreshNames(){
+ renderPeopleList(); renderRequests(); renderInvites(); updateTitle();
+ if(selectedUser){const p=lastPeople.find(x=>x.id===selectedUser.id)||selectedUser; $("chatTitle").textContent=dname(p); $("chatSub").textContent=dmSub(p); loadMessages();}
+ else if(selectedGroup){groupSigs="";loadGroupMessages(true);}
+}
+async function saveNickname(value){
+ const p=pfPerson; if(!p||!nickOk)return;
+ const text=value.replace(/\s+/g," ").trim();
+ const stat=m=>{$("pfNickStat").style.color=m.bad?"#ff9ba9":"#8de2b8";$("pfNickStat").textContent=m.t;};
+ nickVer++; $("pfNickSave").disabled=true;
+ let err=(await supabaseClient.from("nicknames").delete().eq("target_id",p.id)).error;
+ if(!err&&text){err=(await supabaseClient.from("nicknames").insert({target_id:p.id,nickname:text})).error;}
+ nickVer++; $("pfNickSave").disabled=false;
+ if(err){stat({bad:true,t:/limit of 200/.test(err.message||"")?err.message:"Couldn't save the nickname."});await loadNicknames();paintProfileHead();refreshNames();return;}
+ if(text)nick.set(p.id,text); else nick.delete(p.id);
+ nameCache=new Map(); groupSigs="";
+ paintProfileHead(); refreshNames(); stat({t:text?"Nickname saved.":"Nickname removed."});
+}
+$("pfNickSave").onclick=()=>saveNickname($("pfNick").value);
+$("pfNickClear").onclick=()=>saveNickname("");
+$("pfNick").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();saveNickname($("pfNick").value);}});
+$("pfClose").onclick=()=>$("profileOverlay").classList.add("hidden");
+$("profileOverlay").addEventListener("click",e=>{if(e.target===$("profileOverlay"))$("profileOverlay").classList.add("hidden");});
+$("chatTitle").addEventListener("click",()=>{if(selectedUser)openProfile(selectedUser.id,selectedUser.username,selectedUser.avatar_color,selectedUser.display_name);});
+function syncTitleTap(){$("chatTitle").classList.toggle("tappable",!!selectedUser);}
+async function fetchAllRows(table,apply){
+ const out=[], size=1000;
+ for(let from=0;from<500000;from+=size){
+  const {data,error}=await apply(supabaseClient.from(table).select("*")).range(from,from+size-1);
+  if(error)return {error};
+  out.push(...(data||[])); if(!data||data.length<size)break;
+ }
+ return {rows:out};
+}
+function dlStat(m,bad){$("downloadStatus").style.color=bad?"#ff9ba9":"#8de2b8";$("downloadStatus").textContent=m;}
+$("downloadData").onclick=async()=>{
+ if(!currentUser)return;
+ const me=currentUser.id; $("downloadData").disabled=true; dlStat("Collecting your data...",false);
+ try{
+  const specs=[
+   ["profile","profiles",q=>q.eq("id",me)],
+   ["messages","messages",q=>q.or(`sender_id.eq.${me},receiver_id.eq.${me}`).order("id")],
+   ["group_messages_you_sent","group_messages",q=>q.eq("sender_id",me).order("id")],
+   ["group_memberships","group_members",q=>q.eq("user_id",me)],
+   ["message_requests","message_requests",q=>q.or(`from_id.eq.${me},to_id.eq.${me}`)],
+   ["group_invites","group_invites",q=>q.or(`from_id.eq.${me},to_id.eq.${me}`)],
+   ["reactions","message_reactions",q=>q.eq("user_id",me).order("id")],
+   ["pinned_chats","pinned_chats",q=>q.eq("user_id",me)],
+   ["muted_chats","muted_chats",q=>q.eq("user_id",me)],
+   ["chat_timers","chat_timers",q=>q.or(`user_low.eq.${me},user_high.eq.${me}`)],
+   ["nicknames_you_gave","nicknames",q=>q.eq("owner_id",me)],
+   ["blocked_users","blocked_users",q=>q.eq("blocker_id",me)],
+   ["warnings_sent_to_you","warnings",q=>q.eq("user_id",me)],
+   ["update_requests_you_sent","update_requests",q=>q.eq("user_id",me).order("id")],
+   ["reports_you_made","reports",q=>q.eq("reporter_id",me)]
+  ];
+  const out={exported_at:new Date().toISOString(),account:{id:me,username:myProfile?myProfile.username:null,age_confirmed:!!(currentUser.user_metadata&&currentUser.user_metadata.age_confirmed),age_confirmed_at:(currentUser.user_metadata&&currentUser.user_metadata.age_confirmed_at)||null},
+   about_this_file:"A copy of the personal data VOIDCHAT holds about you that your account is allowed to read. Reports about you and moderation records are not included; ask the site owner for those.",not_included:[]};
+  for(const [key,table,apply] of specs){
+   const r=await fetchAllRows(table,apply);
+   if(r.error)out.not_included.push(key); else out[key]=r.rows;
+  }
+  // names for the other people who appear in the data, so ids make sense
+  const ids=new Set(); const idKeys=["sender_id","receiver_id","from_id","to_id","target_id","blocked_id","blocker_id"];
+  ["messages","message_requests","group_invites","nicknames_you_gave","blocked_users"].forEach(k=>(out[k]||[]).forEach(r=>idKeys.forEach(c=>{if(r[c]&&r[c]!==me)ids.add(r[c]);})));
+  (out.pinned_chats||[]).forEach(r=>{if(r.kind==="dm")ids.add(r.target);});
+  const idList=[...ids].filter(x=>typeof x==="string"&&x), people={};
+  for(let i=0;i<idList.length;i+=100){
+   const {data}=await supabaseClient.from("profiles").select("id,username").in("id",idList.slice(i,i+100));
+   (data||[]).forEach(p=>{people[p.id]=p.username;});
+  }
+  out.usernames_of_people_in_this_file=people;
+  const gids=[...new Set((out.group_memberships||[]).map(r=>r.group_id))], groupsOut=[];
+  for(let i=0;i<gids.length;i+=100){
+   const {data}=await supabaseClient.from("groups").select("*").in("id",gids.slice(i,i+100));
+   (data||[]).forEach(g=>groupsOut.push(g));
+  }
+  out.groups_you_are_in=groupsOut;
+  const blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="voidchat-data-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  dlStat(out.not_included.length?("Downloaded. Some parts weren't available: "+out.not_included.join(", ")+"."):"Downloaded.",false);
+ }catch(e){dlStat("Couldn't collect your data. Try again.",true);}
+ $("downloadData").disabled=false;
+};
+function updateTitle(){let n=0;unreadIds.forEach((v,id)=>{if(!isMuted("dm",id))n+=v;});groupUnread.forEach((v,id)=>{if(!isMuted("group",id))n+=v;});n+=reqRows.filter(r=>r.to_id===currentUser.id&&r.status==="pending").length; n+=inviteRows.length;setTitle((n?"("+(n>99?"99+":n)+") ":"")+"VOIDCHAT");}
+function avatarStyle(color){return color?` style="background:${escapeHTML(color)}"`:"";}
+
+async function loadPeople(quiet){
+ const q=$("userSearch").value.trim().toLowerCase();
+ let people=[];
+ await loadNicknames(); await loadPins(); await loadMuted(); await loadTimers();
+ if(reqTableOk){
+  const {data:rq,error:rqErr}=await supabaseClient.from("message_requests").select("from_id,to_id,status").or(`from_id.eq.${currentUser.id},to_id.eq.${currentUser.id}`).limit(1000);
+  if(rqErr){ if(rqErr.code==="42P01"||/message_requests/.test(rqErr.message||""))reqTableOk=false; }
+  else reqRows=rq||[];
+ }
+ if(q){
+  // Privacy by design: people are only found by typing their EXACT username (no partial matches, no browsing).
+  if(q.length<3){people=[];}
+  else{
+   const {data,error}=await supabaseClient.from("profiles").select(PCOLS).neq("id",currentUser.id).ilike("username",q.replace(/[%_\\]/g,m=>"\\"+m)).limit(1);
+   if(error){if(!quiet)toast("Couldn't load users.");return;}
+   people=data||[];
+  }
+ }else{
+  const {data:msgs,error:mErr}=await supabaseClient.from("messages").select("sender_id,receiver_id,created_at,seen_at").or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`).order("created_at",{ascending:false}).limit(500);
+  if(mErr){if(!quiet)toast("Couldn't load conversations.");return;}
+  const ids=[];
+  unreadIds=new Map();
+  (msgs||[]).forEach(m=>{
+   const other=m.sender_id===currentUser.id?m.receiver_id:m.sender_id;
+   if(other&&other!==currentUser.id&&!ids.includes(other))ids.push(other);
+   if(m.receiver_id===currentUser.id&&m.sender_id!==currentUser.id&&!m.seen_at&&!blockedIds.has(m.sender_id)&&!hiddenFromList(m.sender_id))unreadIds.set(m.sender_id,(unreadIds.get(m.sender_id)||0)+1);
+  });
+  pins.dm.forEach(id=>{if(!ids.includes(id))ids.push(id);});
+ if(selectedUser&&!ids.includes(selectedUser.id))ids.unshift(selectedUser.id);
+  if(ids.length){
+   const {data,error}=await supabaseClient.from("profiles").select(PCOLS).in("id",ids);
+   if(error){if(!quiet)toast("Couldn't load users.");return;}
+   const byId=new Map((data||[]).map(p=>[p.id,p]));
+   people=ids.map(id=>byId.get(id)).filter(Boolean);
+  }
+ }
+ people=people.filter(p=>!blockedIds.has(p.id));
+ if(!q)people.sort((a,b)=>pinRank("dm",a.id)-pinRank("dm",b.id));
+ lastPeople=people;
+ const reqNow=reqRows.filter(r=>r.to_id===currentUser.id&&r.status==="pending").length;
+ if(prevRequests!==null&&reqNow>prevRequests)sendNotify("You have a new message request","dm-request",()=>{});
+ prevRequests=reqNow; lastPeopleIsSearch=!!q;
+ if(!q){
+  if(prevUnread){ unreadIds.forEach((n,id)=>{ if(n>(prevUnread.get(id)||0)){ const person=people.find(p=>p.id===id); if(person&&!isMuted("dm",id))sendNotify("New message from "+dname(person),"dm-"+id,()=>chooseUser(person)); } }); }
+  prevUnread=new Map(unreadIds);
+ }
+ renderPeopleList(); applyChatMode();
+}
+function renderPeopleList(){
+ updateTitle(); renderRequests();
+ $("users").innerHTML="";
+ const shown=lastPeople.filter(p=>!(lastPeopleIsSearch?false:hiddenFromList(p.id)));
+ if(!lastPeopleIsSearch)shown.sort((x,y)=>pinRank("dm",x.id)-pinRank("dm",y.id));
+ shown.forEach(person=>{
+  const btn=document.createElement("button");btn.className="user"+(selectedUser?.id===person.id?" selected":"");btn.dataset.id=person.id;
+  const online=onlineIds.has(person.id), unread=unreadIds.get(person.id)||0;
+  btn.innerHTML=`<span class="avatarWrap"><span class="avatar"${avatarStyle(person.avatar_color)}>${escapeHTML(dname(person)[0].toUpperCase())}</span>${online?'<span class="dot online"></span>':""}${badgeHTML(unread,"dm",person.id)}</span><span class="user-info"><b>${pins.dm.includes(person.id)?'<span class="pinMark">\u{1F4CC}</span>':""}${isMuted("dm",person.id)?'<span class="pinMark" title="Muted">\u{1F515}</span>':""}${escapeHTML(dname(person))}</b><small>${escapeHTML(handleLine(person)||"VOIDCHAT member")}</small></span>`;
+  btn.onclick=()=>chooseUser(person);$("users").appendChild(btn);
+ });
+ if(!shown.length) $("users").innerHTML='<div style="padding:12px;color:#9290a5;font-size:12px">'+(lastPeopleIsSearch?"No users found.":"No conversations yet. Search for a username above to start one.")+'</div>';
+}
+$("userSearch").addEventListener("input",()=>loadPeople());
+
+function subscribePresence(){
+ if(presenceChannel) supabaseClient.removeChannel(presenceChannel);
+ presenceChannel=supabaseClient.channel("voidchat-online",{config:{presence:{key:currentUser.id}}});
+ presenceChannel.on("presence",{event:"sync"},()=>{
+  onlineIds=new Set(Object.keys(presenceChannel.presenceState()));
+  renderPeopleList();
+ });
+ presenceChannel.subscribe(async status=>{
+  if(status==="SUBSCRIBED"){ await presenceChannel.track({online_at:new Date().toISOString()}); }
+ });
+}
+
+async function chooseUser(person){
+ selectedInvite=null; msgLimit=MSG_PAGE; hasOlder=false; anchorOlder=null;
+ selectedGroup=null; groupSigs=""; $("blockBtn").textContent="Block"; renderGroupsList();
+ selectedUser=person; $("chatTitle").textContent=dname(person); $("chatSub").textContent=dmSub(person);
+ $("messageInput").disabled=false;$("sendBtn").disabled=false;$("blockBtn").disabled=false;$("searchToggle").disabled=false;
+ editingId=null; pendingDeleteId=null; clearReply();
+ $("convoSearch").classList.remove("show"); $("convoSearchInput").value="";
+
+ applyChatMode(); await loadMessages(); await loadPeople(); applyChatMode();
+}
+const MSG_PAGE=100, MSG_MAX=1000;
+let msgLimit=MSG_PAGE, hasOlder=false, anchorOlder=null;
+async function loadMessages(){
+ if(selectedGroup){await loadGroupMessages(true);return;}
+ if(!selectedUser)return;
+ loadTimers();
+ const {data,error}=await supabaseClient.from("messages").select("id,sender_id,receiver_id,body,created_at,edited_at,seen_at,reply_to"+(TIMER_COL_OK?",expires_at":"")).or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${selectedUser.id}),and(sender_id.eq.${selectedUser.id},receiver_id.eq.${currentUser.id})`).order("created_at",{ascending:false}).limit(msgLimit);
+ if(error){ if(TIMER_COL_OK&&(error.code==="42703"||/expires_at/.test(error.message||""))){TIMER_COL_OK=false;return loadMessages();} toast("Couldn't load messages.");return;}
+ const rowsAsc=(data||[]).slice().reverse(); hasOlder=(data||[]).length>=msgLimit;
+ renderMessages(rowsAsc);
+ markSeen(rowsAsc);
+}
+async function markSeen(rows){
+ if(!selectedUser||!tabActive())return;
+ if(reqState(selectedUser.id)==="in_pending"||reqState(selectedUser.id)==="in_declined")return;
+ const ids=(rows||[]).filter(m=>m.receiver_id===currentUser.id && m.sender_id===selectedUser.id && !m.seen_at).map(m=>m.id);
+ if(!ids.length)return;
+ await supabaseClient.from("messages").update({seen_at:new Date().toISOString()}).in("id",ids);
+ loadPeople();
+}
+function filterConvo(q){
+ document.querySelectorAll("#chat .bubble").forEach(el=>{
+  const body=el.dataset.body||"";
+  el.style.display=(!q||body.includes(q))?"":"none";
+ });
+}
+function currentChatKey(){return selectedGroup?"g:"+selectedGroup.id:(selectedUser?"u:"+selectedUser.id:"");}
+function whoName(uid){return uid===currentUser.id?"You":(selectedGroup?(nameCache.get(uid)||"member"):(selectedUser?dname(selectedUser):"them"));}
+function paintReactions(){
+ document.querySelectorAll("#chat .reacts").forEach(el=>{
+  const mid=el.dataset.rid;
+  const by=new Map();
+  (reactionsMap.get(mid)||[]).filter(r=>!blockedIds.has(r.user_id)).forEach(r=>{ if(!by.has(r.emoji))by.set(r.emoji,[]); by.get(r.emoji).push(r.user_id); });
+  el.innerHTML="";
+  REACTIONS.forEach(em=>{
+   const us=by.get(em); if(!us)return;
+   const b=document.createElement("button"); b.type="button";
+   b.className="chip"+(us.includes(currentUser.id)?" mine":"");
+   b.dataset.action="toggleChip"; b.dataset.id=mid; b.dataset.emoji=em;
+   b.title=us.map(whoName).join(", "); b.textContent=em+" "+us.length;
+   el.appendChild(b);
+  });
+ });
+}
+async function loadReactions(){
+ if(!currentUser||(!selectedUser&&!selectedGroup))return;
+ const kind=selectedGroup?"group":"dm", key=currentChatKey();
+ const ids=lastRows.map(r=>String(r.id));
+ if(!ids.length){reactionsMap=new Map();paintReactions();return;}
+ const {data,error}=await supabaseClient.from("message_reactions").select("message_id,user_id,emoji").eq("message_kind",kind).in("message_id",ids).limit(3000);
+ if(error||reactBusy>0||key!==currentChatKey())return;
+ const map=new Map();
+ (data||[]).forEach(r=>{ if(!map.has(r.message_id))map.set(r.message_id,[]); map.get(r.message_id).push({user_id:r.user_id,emoji:r.emoji}); });
+ reactionsMap=map; paintReactions();
+}
+async function toggleReaction(mid,emoji){
+ if(!REACTIONS.includes(emoji))return;
+ const kind=selectedGroup?"group":"dm", list=reactionsMap.get(mid)||[];
+ const had=list.some(r=>r.user_id===currentUser.id&&r.emoji===emoji);
+ reactionsMap.set(mid,had?list.filter(r=>!(r.user_id===currentUser.id&&r.emoji===emoji)):[...list,{user_id:currentUser.id,emoji}]);
+ paintReactions(); reactBusy++;
+ let error=null;
+ try{
+  if(had){ ({error}=await supabaseClient.from("message_reactions").delete().eq("message_kind",kind).eq("message_id",mid).eq("user_id",currentUser.id).eq("emoji",emoji)); }
+  else{ ({error}=await supabaseClient.from("message_reactions").insert({message_kind:kind,message_id:mid,user_id:currentUser.id,emoji})); }
+ }catch(e){error=e||{message:"error"};}
+ reactBusy--;
+ if(error&&error.code!=="23505"){reactionsMap.set(mid,list);paintReactions();toast("Couldn't save your reaction.");}
+ await loadReactions();
+}
+function quoteHTML(m,rows){
+ if(!m.reply_to)return "";
+ const p=rows.find(r=>String(r.id)===String(m.reply_to));
+ if(!p)return '<div class="quote">Replying to an earlier message</div>';
+ const pw=p.sender_id===currentUser.id?"You":(selectedGroup?(nameCache.get(p.sender_id)||"member"):(selectedUser?dname(selectedUser):"them"));
+ const t=(p.body||"").length>80?p.body.slice(0,80)+"\u2026":(p.body||"");
+ return '<div class="quote"><b>'+escapeHTML(pw)+'</b>'+escapeHTML(t)+'</div>';
+}
+function startReply(m){
+ const who=m.sender_id===currentUser.id?"You":(selectedGroup?(nameCache.get(m.sender_id)||"member"):(selectedUser?dname(selectedUser):"them"));
+ const t=(m.body||"").length>60?m.body.slice(0,60)+"\u2026":(m.body||"");
+ replyingTo={id:m.id};
+ $("replyText").textContent="Replying to "+who+": "+t;
+ $("replyBar").classList.remove("hidden"); $("messageInput").focus();
+}
+function clearReply(){replyingTo=null; $("replyBar").classList.add("hidden");}
+let expTimer=null;
+function renderMessages(rows){
+ const nowMs=Date.now(); rows=(rows||[]).filter(r=>!r.expires_at||new Date(r.expires_at).getTime()>nowMs);
+ clearTimeout(expTimer); let nextExp=0; rows.forEach(r=>{if(r.expires_at){const t=new Date(r.expires_at).getTime();if(!nextExp||t<nextExp)nextExp=t;}});
+ if(nextExp&&selectedUser&&!selectedGroup)expTimer=setTimeout(()=>{if(selectedUser&&!selectedGroup)loadMessages();},Math.min(Math.max(nextExp-nowMs+800,1500),2147000000));
+ lastRows=rows;
+ const box=$("chat");
+ const chatKey=selectedGroup?"g:"+selectedGroup.id:(selectedUser?"u:"+selectedUser.id:"");
+ const sameChat=box.dataset.chatKey===chatKey, prevTop=box.scrollTop, nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<80;
+ box.dataset.chatKey=chatKey; box.innerHTML="";
+ if(!sameChat){reactionsMap=new Map();pickerFor=null;}
+ if(!rows.length){box.innerHTML='<div class="empty"><div class="symbol">&#9671;</div><b>Conversation started.</b><p>Send the first message.</p></div>';return;}
+ if(hasOlder){
+  const w=document.createElement("div"); w.className="olderWrap";
+  w.innerHTML=msgLimit>=MSG_MAX?"Showing the latest "+MSG_MAX+" messages.":'<button data-action="loadOlder" type="button">Load earlier messages</button>';
+  box.appendChild(w);
+ }
+ let lastMineIdx=-1; rows.forEach((m,i)=>{if(m.sender_id===currentUser.id)lastMineIdx=i;});
+ rows.forEach((m,i)=>{
+  const mine=m.sender_id===currentUser.id;
+  const expTag=m.expires_at?' \u00b7 <span title="Disappears '+escapeHTML(new Date(m.expires_at).toLocaleString())+'">\u23f3</span>':"";
+  const el=document.createElement("div");el.className="bubble"+(mine?" mine":"")+(revealed.has(String(m.id))?" rev":"");el.dataset.body=(m.body||"").toLowerCase();el.dataset.mid=String(m.id);
+  if(editingId!==null&&String(editingId)===String(m.id)){
+   el.classList.add("rev");
+   el.innerHTML=`<input class="editInput" id="editInputBox" value="${escapeHTML(m.body)}" maxlength="2000"><div class="meta"><button data-action="saveEdit" data-id="${m.id}" type="button">Save</button><button data-action="cancelEdit" type="button">Cancel</button></div>`;
+  }else{
+   const who=mine?"You":escapeHTML(selectedGroup?(nameCache.get(m.sender_id)||"member"):dname(selectedUser));
+   const editedTag=m.edited_at?" (edited)":"";
+   const seenTag=(mine && i===lastMineIdx && m.seen_at)?" · Seen":"";
+   let metaBtns;
+   if(mine){
+    metaBtns=`${selectedGroup?"":`<button data-action="editMsg" data-id="${m.id}" type="button">Edit</button>`}<button data-action="deleteMsg" data-id="${m.id}" type="button">${(pendingDeleteId!==null&&String(pendingDeleteId)===String(m.id))?"Confirm delete":"Delete"}</button>`;
+   }else{
+    metaBtns=`<button data-action="reportMsg" data-id="${m.id}" type="button">Report</button>`;
+   }
+   el.innerHTML=`${quoteHTML(m,rows)}${escapeHTML(m.body)}<small>${who} · ${timeLabel(m.created_at)}${editedTag}${seenTag}${expTag}</small><div class="reacts" data-rid="${m.id}"></div>${String(pickerFor)===String(m.id)?`<div class="picker">${REACTIONS.map(em=>`<button type="button" data-action="pickEmoji" data-id="${m.id}" data-emoji="${em}">${em}</button>`).join("")}</div>`:""}<div class="meta"><button data-action="replyMsg" data-id="${m.id}" type="button">Reply</button><button data-action="reactMsg" data-id="${m.id}" type="button">React</button>${metaBtns}</div>`;
+  }
+  box.appendChild(el);
+ });
+ if(anchorOlder){box.scrollTop=anchorOlder.top+(box.scrollHeight-anchorOlder.h);anchorOlder=null;}
+ else if(!sameChat||nearBottom||stickBottom)box.scrollTop=box.scrollHeight; else box.scrollTop=prevTop;
+ stickBottom=false;
+ filterConvo($("convoSearchInput").value.trim().toLowerCase());
+ paintReactions(); loadReactions();
+}
+$("chat").addEventListener("click",e=>{
+ if(!blurOn())return; const b=e.target.closest(".bubble"); if(!b||!b.dataset.mid||b.classList.contains("rev"))return;
+ e.stopPropagation(); e.preventDefault(); const id=b.dataset.mid; revealed.add(id); b.classList.add("rev");
+ setTimeout(()=>{revealed.delete(id);b.classList.remove("rev");},10000);
+},true);
+$("chat").addEventListener("click", async e=>{
+ const btn=e.target.closest("button[data-action]"); if(!btn)return;
+ const action=btn.dataset.action, id=btn.dataset.id;
+ if(action==="loadOlder"){
+  btn.disabled=true; btn.textContent="Loading...";
+  msgLimit=Math.min(MSG_MAX,msgLimit+MSG_PAGE); anchorOlder={h:$("chat").scrollHeight,top:$("chat").scrollTop}; groupSigs="";
+  await loadMessages(); anchorOlder=null; return;
+ }
+ if(action==="editMsg"){
+  pendingDeleteId=null; editingId=id; renderMessages(lastRows);
+  setTimeout(()=>{const box=$("editInputBox"); if(box){box.focus(); box.selectionStart=box.value.length;}});
+ }else if(action==="cancelEdit"){
+  editingId=null; renderMessages(lastRows);
+ }else if(action==="saveEdit"){
+  const box=$("editInputBox"); const body=box?box.value.trim():"";
+  if(!body){toast("Message cannot be empty.");return;}
+  const {error}=await supabaseClient.from("messages").update({body,edited_at:new Date().toISOString()}).eq("id",id);
+  editingId=null;
+  if(error){toast("Could not save: "+error.message);return;}
+  await loadMessages();
+ }else if(action==="deleteMsg"){
+  if(pendingDeleteId!==id){
+   pendingDeleteId=id; renderMessages(lastRows);
+   setTimeout(()=>{ if(pendingDeleteId===id){pendingDeleteId=null; renderMessages(lastRows);} },3000);
+   return;
+  }
+  pendingDeleteId=null;
+  const {error}=await supabaseClient.from(selectedGroup?"group_messages":"messages").delete().eq("id",id);
+  if(error){toast("Could not delete: "+error.message);return;}
+  await loadMessages();
+ }else if(action==="reactMsg"){
+  pickerFor=(String(pickerFor)===String(id))?null:id; renderMessages(lastRows);
+ }else if(action==="pickEmoji"){
+  pickerFor=null; renderMessages(lastRows); toggleReaction(String(id),btn.dataset.emoji);
+ }else if(action==="toggleChip"){
+  toggleReaction(String(id),btn.dataset.emoji);
+ }else if(action==="replyMsg"){
+  const rm=lastRows.find(r=>String(r.id)===String(id)); if(rm)startReply(rm);
+ }else if(action==="reportMsg"){
+  const m=lastRows.find(r=>String(r.id)===String(id)); if(m)openReport(selectedGroup?{...m,id:null,group_message_id:m.id,body:"[Group: "+selectedGroup.name+"] "+m.body}:m);
+ }
+});
+$("messageForm").addEventListener("submit",async e=>{
+ e.preventDefault();const body=$("messageInput").value.trim();if(!body||(!selectedUser&&!selectedGroup))return;
+ $("sendBtn").disabled=true;
+ if(selectedGroup){
+  if((slowUntil.get(selectedGroup.id)||0)>Date.now()){slowTick();return;}
+  const sg=selectedGroup;
+  const {error}=await supabaseClient.from("group_messages").insert({group_id:sg.id,sender_id:currentUser.id,body,reply_to:replyingTo?replyingTo.id:null});
+  $("sendBtn").disabled=false;
+  if(error){const mm=/wait (\d+) more second/i.exec(error.message||""); if(mm)slowUntil.set(sg.id,Date.now()+Number(mm[1])*1000); toast("Message didn't send: "+error.message); slowTick(); return;}
+  if(slowOf(sg)&&sg.created_by!==currentUser.id)slowUntil.set(sg.id,Date.now()+slowOf(sg)*1000);
+  slowTick();
+  $("messageInput").value="";clearReply();stickBottom=true;await loadGroupMessages(true);return;
+ }
+ const {error}=await supabaseClient.from("messages").insert({sender_id:currentUser.id,receiver_id:selectedUser.id,body,reply_to:replyingTo?replyingTo.id:null});
+ $("sendBtn").disabled=false;
+ if(error){toast("Message didn't send: "+error.message);loadPeople(true).then(applyChatMode);return;}
+ $("messageInput").value="";clearReply();stickBottom=true;await loadMessages();await loadPeople();applyChatMode();
+});
+$("messageInput").addEventListener("input",()=>{
+ if(!selectedUser)return;
+ if(!typingOn())return;
+ const now=Date.now(); if(now-lastTypingSent<1500)return; lastTypingSent=now;
+ supabaseClient.from("typing_status").upsert({user_id:currentUser.id,to_user_id:selectedUser.id,updated_at:new Date().toISOString()},{onConflict:"user_id,to_user_id"}).then(()=>{});
+});
+function subscribeMessages(){
+ if(messageChannel) supabaseClient.removeChannel(messageChannel);
+ messageChannel=supabaseClient.channel("voidchat-messages-"+currentUser.id)
+ .on("postgres_changes",{event:"*",schema:"public",table:"messages"},payload=>{
+  const m=payload.new||payload.old; if(!m)return;
+  if(blockedIds.has(m.sender_id))return;
+  if(selectedUser&&(m.sender_id===selectedUser.id||m.receiver_id===selectedUser.id))loadMessages();
+  if(payload.eventType==="INSERT"){
+   if(m.sender_id===currentUser.id||m.receiver_id===currentUser.id)loadPeople();
+   if(m.receiver_id===currentUser.id&&(!selectedUser||m.sender_id!==selectedUser.id)){loadPeople(true);if(!hiddenFromList(m.sender_id)&&!isMuted("dm",m.sender_id))toast("New message received.");}
+  }
+ }).subscribe();
+}
+function subscribeTyping(){
+ if(typingChannel) supabaseClient.removeChannel(typingChannel);
+ typingChannel=supabaseClient.channel("voidchat-typing-"+currentUser.id)
+ .on("postgres_changes",{event:"*",schema:"public",table:"typing_status",filter:`to_user_id=eq.${currentUser.id}`},payload=>{
+  const row=payload.new; if(!row||!selectedUser||row.user_id!==selectedUser.id)return;
+  $("chatSub").textContent=dname(selectedUser)+" is typing...";
+  clearTimeout(typingTimer); typingTimer=setTimeout(()=>{ if(selectedUser)$("chatSub").textContent=dmSub(selectedUser); },3000);
+ }).subscribe();
+}
+
+$("searchToggle").onclick=()=>{
+ $("convoSearch").classList.toggle("show");
+ if($("convoSearch").classList.contains("show")) $("convoSearchInput").focus();
+ else { $("convoSearchInput").value=""; filterConvo(""); }
+};
+$("convoSearchInput").addEventListener("input",e=>filterConvo(e.target.value.trim().toLowerCase()));
+
+$("replyCancel").onclick=()=>clearReply();
+$("blockBtn").onclick=async()=>{
+ if(selectedGroup){openGroupPanel();return;}
+ if(!selectedUser)return;
+ const target=selectedUser;
+ const {error}=await supabaseClient.from("blocked_users").insert({blocker_id:currentUser.id,blocked_id:target.id});
+ if(error){toast("Could not block: "+error.message);return;}
+ blockedIds.add(target.id);
+ toast(dname(target)+" is now blocked."); clearReply();
+ selectedUser=null; $("chatTitle").textContent="Choose someone"; $("chatSub").textContent="Find a username to start a conversation";
+ $("messageInput").disabled=true;$("sendBtn").disabled=true;$("blockBtn").disabled=true;$("searchToggle").disabled=true;
+ $("convoSearch").classList.remove("show"); $("convoSearchInput").value="";
+ $("chat").innerHTML='<div class="empty"><div class="symbol">&#9671;</div><b>Your space. Your conversations.</b><p>Choose someone from the people list, or search for their username.</p></div>';
+ await loadPeople();
+};
+
+function openReport(m){
+ reportTarget=m;
+ $("reportPreview").textContent=m.body;
+ $("reportReason").value="Spam"; $("reportHelp").classList.add("hidden"); $("reportDetail").value=""; reportStat("");
+ $("app").classList.add("hidden"); $("reportView").classList.remove("hidden");
+}
+function closeReport(){ $("reportView").classList.add("hidden"); $("app").classList.remove("hidden"); reportTarget=null; }
+function reportStat(msg,bad=true){$("reportStatus").style.color=bad?"#ff9ba9":"#8de2b8";$("reportStatus").textContent=msg;}
+const URGENT_REASONS=["Self-harm or suicide","Grooming or sexual contact","Someone is in danger"];
+$("reportReason").addEventListener("change",()=>$("reportHelp").classList.toggle("hidden",!URGENT_REASONS.includes($("reportReason").value)));
+$("reportCancel").onclick=closeReport;
+$("reportSubmit").onclick=async()=>{
+ if(!reportTarget)return;
+ $("reportSubmit").disabled=true; reportStat("Sending...",false);
+ const detail=$("reportDetail").value.trim();
+ const reason=$("reportReason").value+(detail?(": "+detail):"");
+ const {error}=await supabaseClient.from("reports").insert({
+  reporter_id:currentUser.id, reported_user_id:reportTarget.sender_id, message_id:reportTarget.id, group_message_id:reportTarget.group_message_id||null,
+  message_body:reportTarget.body, reason
+ });
+ $("reportSubmit").disabled=false;
+ if(error){reportStat(/one report every 5 minutes/.test(error.message||"")?error.message:"Could not send report: "+(error.message||"try again"));return;}
+ toast(URGENT_REASONS.includes($("reportReason").value)?"Reported as urgent. If anyone is in danger call 999. Childline: 0800 1111.":"Reported. An admin will review it."); closeReport();
+};
+
+$("notifyBtn").onclick=async()=>{
+ if(!notifySupported())return;
+ if(notifyActive()){setNotifyPref(false);renderNotifyUI();return;}
+ if(Notification.permission==="denied"){renderNotifyUI();return;}
+ let perm="denied";
+ try{perm=await Notification.requestPermission();}catch(_){}
+ if(perm==="granted"){setNotifyPref(true);try{new Notification("VOIDCHAT",{body:"Notifications are on."});}catch(_){}renderNotifyUI();}
+ else{renderNotifyUI();notifyStat(window.top!==window?"The browser didn't allow notifications. They often don't work while the site is shown inside another page.":"Notifications weren't allowed.");}
+};
+function openSettings(){
+ $("app").classList.add("hidden"); $("settingsView").classList.remove("hidden");
+ $("setPw1").value="";$("setPw2").value="";pwSet("");profileStat("");
+ $("bioInput").value=myProfile.bio||""; $("displayInput").value=myProfile.display_name||"";
+ renderSwatches(myProfile.avatar_color||SWATCHES[0]);
+ renderBlockedList(); renderNotifyUI(); renderSignInUI();
+ pendingDeleteAccount=false; $("deleteAccountBtn").disabled=false; $("deleteAccountBtn").textContent="Delete my account"; deleteStatus("");
+}
+function showUsernameNotice(name){ $("newUsernameText").textContent=name; $("usernameNotice").classList.remove("hidden"); }
+$("copyUsernameBtn").onclick=()=>{const n=$("newUsernameText").textContent; navigator.clipboard?.writeText(n).then(()=>toast("Username copied.")).catch(()=>toast("Copy isn't available in this browser. Write it down instead."));};
+$("usernameSavedBtn").onclick=()=>{ $("usernameNotice").classList.add("hidden"); signupName=""; typedLogin=""; setMode("login"); };
+function signInStat(msg,bad=true){const e=$("signInStatus"); e.style.color=bad?"#ff9ba9":"#8de2b8"; e.textContent=msg;}
+function renderSignInUI(){
+ const t=$("lastSignInText"), st=$("stayStatusText"), b=$("stayOffBtn"); if(!t)return;
+ $("myUsernameText").textContent=myProfile&&myProfile.username?"Your username: "+myProfile.username+". You need it, with your password, to log in.":"";
+ const when=currentUser&&currentUser.last_sign_in_at?fmtWhen(currentUser.last_sign_in_at):"";
+ t.textContent=when?"Last signed in: "+when+". If that isn't a time you signed in, change your password and press Log out on all devices.":"Your last sign-in time isn't available.";
+ st.textContent=stayOn()?"This device stays logged in. Anyone who can open it can read your messages, so log out if someone else uses it.":"This device doesn't stay logged in. You are signed out when you close or refresh the page.";
+ b.classList.toggle("hidden",!stayOn()); signInStat("");
+}
+$("stayOffBtn").onclick=()=>{forgetStay(); renderSignInUI(); signInStat("This device will no longer stay logged in. You stay signed in until you close or refresh the page.",false);};
+$("signOutAllBtn").onclick=async()=>{
+ const b=$("signOutAllBtn"); b.disabled=true; signInStat("Logging you out everywhere...",false);
+ try{
+  const {error}=await supabaseClient.auth.signOut({scope:"global"});
+  if(error) throw error;
+  if(presenceChannel){supabaseClient.removeChannel(presenceChannel);presenceChannel=null;}
+  forgetStay(); currentUser=null;myProfile=null;selectedUser=null; showAuth(); toast("You were logged out on all devices.");
+ }catch(err){signInStat("Couldn't log out everywhere. Try again.");}
+ finally{b.disabled=false;}
+};
+function closeSettings(){ $("settingsView").classList.add("hidden"); $("app").classList.remove("hidden"); }
+$("openSettings").onclick=openSettings;
+$("closeSettings").onclick=closeSettings;
+
+function renderSwatches(current){
+ selectedColor=current;
+ $("colorSwatches").innerHTML="";
+ SWATCHES.forEach(c=>{
+  const b=document.createElement("button");b.type="button";b.className="swatch"+(c===current?" active":"");b.style.background=c;
+  b.onclick=()=>{selectedColor=c; renderSwatches(c);};
+  $("colorSwatches").appendChild(b);
+ });
+}
+function pwSet(msg,bad=true){$("setPwStatus").style.color=bad?"#ff9ba9":"#8de2b8";$("setPwStatus").textContent=msg;}
+$("setPwForm").addEventListener("submit", async e=>{
+ e.preventDefault();
+ const p1=$("setPw1").value,p2=$("setPw2").value;
+ if(p1.length<8){pwSet("Use a password with at least 8 characters.");return;}
+ if(p1!==p2){pwSet("The two passwords don't match.");return;}
+ $("setPwSubmit").disabled=true; pwSet("Saving...",false);
+ try{
+  const {error}=await supabaseClient.auth.updateUser({password:p1});
+  if(error) throw error;
+  pwSet("Password changed.",false); $("setPw1").value="";$("setPw2").value="";
+ }catch(err){pwSet(err.message||"Could not change your password.");}
+ finally{$("setPwSubmit").disabled=false;}
+});
+function profileStat(msg,bad=true){$("profileStatus").style.color=bad?"#ff9ba9":"#8de2b8";$("profileStatus").textContent=msg;}
+$("profileSaveBtn").onclick=async()=>{
+ const bio=$("bioInput").value.trim();
+ $("profileSaveBtn").disabled=true; profileStat("Saving...",false);
+ const {data,error}=await supabaseClient.from("profiles").update(DN_OK?{avatar_color:selectedColor,bio,display_name:$("displayInput").value.trim()||null}:{avatar_color:selectedColor,bio}).eq("id",currentUser.id).select().single();
+ $("profileSaveBtn").disabled=false;
+ if(error){profileStat(/profiles_display_name_unique|duplicate key/i.test(error.message||"")?"That display name is already taken. Pick another.":"Could not save: "+error.message);return;}
+ myProfile=data; profileStat("Saved.",false); loadPeople();
+};
+async function renderBlockedList(){
+ const {data,error}=await supabaseClient.from("blocked_users").select("blocked_id").eq("blocker_id",currentUser.id);
+ if(error){$("blockedList").innerHTML="<div class=\"note\">Couldn't load.</div>";return;}
+ const ids=(data||[]).map(r=>r.blocked_id);
+ if(!ids.length){$("blockedList").innerHTML='<div class="note">No one blocked.</div>';return;}
+ const {data:profs}=await supabaseClient.from("profiles").select(PCOLS).in("id",ids);
+ $("blockedList").innerHTML="";
+ (profs||[]).forEach(p=>{
+  const row=document.createElement("div");row.className="blockedRow";
+  row.innerHTML=`<span>${escapeHTML(dname(p))}${p.display_name?' <span style="color:#9290a5;font-size:12px">(@'+escapeHTML(p.username)+')</span>':""}</span>`;
+  const btn=document.createElement("button");btn.className="ghost";btn.type="button";btn.textContent="Unblock";
+  btn.onclick=async()=>{
+   await supabaseClient.from("blocked_users").delete().eq("blocker_id",currentUser.id).eq("blocked_id",p.id);
+   blockedIds.delete(p.id); toast(dname(p)+" unblocked."); renderBlockedList(); loadPeople();
+  };
+  row.appendChild(btn); $("blockedList").appendChild(row);
+ });
+}
+
+let pendingDeleteAccount=false;
+function deleteStatus(msg,bad=true){$("deleteStatus").style.color=bad?"#ff9ba9":"#8de2b8";$("deleteStatus").textContent=msg;}
+$("deleteAccountBtn").onclick=async()=>{
+ if(!pendingDeleteAccount){
+  pendingDeleteAccount=true;
+  $("deleteAccountBtn").textContent="Click again to permanently delete your account";
+  setTimeout(()=>{ if(pendingDeleteAccount){pendingDeleteAccount=false;$("deleteAccountBtn").textContent="Delete my account";} },8000);
+  return;
+ }
+ pendingDeleteAccount=false;
+ $("deleteAccountBtn").disabled=true; deleteStatus("Deleting your account...",false);
+ try{
+  const {data:sess}=await supabaseClient.auth.getSession();
+  if(!sess||!sess.session) throw new Error("Your session expired. Log out and sign in again.");
+  const res=await fetch(SUPABASE_URL+"/functions/v1/voidchat-delete-account",{
+   method:"POST",
+   headers:{"Authorization":"Bearer "+sess.session.access_token,"apikey":SUPABASE_ANON_KEY}
+  });
+  let resData=null; try{resData=await res.json();}catch(_){}
+  if(!res.ok) throw new Error((resData&&resData.error)||("Could not delete account (status "+res.status+")."));
+  if(presenceChannel){supabaseClient.removeChannel(presenceChannel);presenceChannel=null;}
+  forgetStay();await supabaseClient.auth.signOut();
+  currentUser=null;myProfile=null;selectedUser=null;
+  showAuth(); toast("Your account has been deleted.");
+ }catch(err){
+  deleteStatus(err.message||"Could not delete account.");
+  $("deleteAccountBtn").disabled=false; $("deleteAccountBtn").textContent="Delete my account";
+ }
+};
+
+$("logout").onclick=async()=>{if(presenceChannel){supabaseClient.removeChannel(presenceChannel);presenceChannel=null;}forgetStay();await supabaseClient.auth.signOut();currentUser=null;myProfile=null;selectedUser=null;showAuth();};
+$("copyId").onclick=()=>{navigator.clipboard?.writeText(currentUser.id).then(()=>toast("Your user ID was copied.")).catch(()=>toast("Copy isn't available in this browser."));};
+
+function needsPasswordChange(user){return !!(user&&user.user_metadata&&user.user_metadata.must_change_password);}
+function pwStatus(message,bad=true){$("pwChangeStatus").style.color=bad?"#ff9ba9":"#8de2b8";$("pwChangeStatus").textContent=message;}
+function showPasswordChange(){
+ $("auth").classList.add("hidden"); $("app").classList.add("hidden"); $("pwChange").classList.remove("hidden");
+ pwStatus(""); $("newPw").value=""; $("newPw2").value=""; $("newPw").focus();
+}
+async function afterSignIn(user){
+ currentUser=user;
+ if(needsPasswordChange(user)){showPasswordChange();}
+ else{await enterApp();}
+}
+$("pwChangeForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const p1=$("newPw").value,p2=$("newPw2").value;
+ if(p1.length<8){pwStatus("Use a password with at least 8 characters.");return;}
+ if(p1!==p2){pwStatus("The two passwords don't match.");return;}
+ if(tempPassword&&p1===tempPassword){pwStatus("Choose a different password from the temporary one.");return;}
+ $("pwChangeSubmit").disabled=true; pwStatus("Saving...",false);
+ try{
+  const {data,error}=await supabaseClient.auth.updateUser({password:p1,data:{must_change_password:false}});
+  if(error) throw error;
+  tempPassword=""; currentUser=data.user; await enterApp();
+ }catch(err){pwStatus(err.message||"Could not change your password.");}
+ finally{$("pwChangeSubmit").disabled=false;}
+});
+$("pwChangeLogout").onclick=async()=>{forgetStay();await supabaseClient.auth.signOut();currentUser=null;myProfile=null;selectedUser=null;tempPassword="";showAuth();};
+
+const STAY_FLAG="voidchat_stay", AUTH_KEY="voidchat-auth";
+function stayOn(){try{return localStorage.getItem(STAY_FLAG)==="1";}catch(_){return false;}}
+function clearSavedLogin(){try{Object.keys(localStorage).filter(k=>k.indexOf(AUTH_KEY)===0).forEach(k=>localStorage.removeItem(k));}catch(_){}}
+function setStay(v){try{if(v)localStorage.setItem(STAY_FLAG,"1");else{localStorage.removeItem(STAY_FLAG);clearSavedLogin();}}catch(_){}}
+function forgetStay(){setStay(false);}
+function fmtWhen(iso){const d=new Date(iso); return isNaN(d)?"an unknown time":d.toLocaleString([], {day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});}
+function makeStorage(){
+ // By default the login is kept in memory only, so closing or refreshing the tab signs you out.
+ // If the person ticked "Stay logged in on this device", it is also saved in this browser's localStorage.
+ const mem={};
+ return {
+  getItem:(k)=>{
+   if(k in mem)return mem[k];
+   if(stayOn()){try{const v=localStorage.getItem(k); if(v!==null){mem[k]=v;return v;}}catch(_){}}
+   return null;
+  },
+  setItem:(k,v)=>{ mem[k]=v; if(stayOn()){try{localStorage.setItem(k,v);}catch(_){}} },
+  removeItem:(k)=>{ delete mem[k]; try{localStorage.removeItem(k);}catch(_){} }
+ };
+}
+
+async function init(){
+ try{console.info("VOIDCHAT build 41 | inside a frame:",window.top!==window);}catch(_){}
+ fillPrivacy();
+ if(SUPABASE_URL.includes("PASTE_")||SUPABASE_ANON_KEY.includes("PASTE_"))return;
+ try{
+  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
+   auth:{ storage:makeStorage(), storageKey:AUTH_KEY, lock: async (name, acquireTimeout, fn) => await fn() }
+  });
+  initGate(); loadLatestUpdate(); loadBanner(); bannerTimer=setInterval(loadBanner,300000);
+  const {data}=await supabaseClient.auth.getSession();
+  if(data.session){
+   let u=data.session.user, restored=stayOn(), fresh=false;
+   if(restored){
+    const r=await supabaseClient.auth.getUser();
+    if(r.error||!r.data||!r.data.user){
+     const msg=((r.error&&(r.error.name+" "+r.error.message))||"");
+     if(/retryable|fetch|network/i.test(msg)){u=data.session.user;}
+     else{forgetStay(); try{await supabaseClient.auth.signOut( );}catch(_){} showAuth(); return;}
+    }else{u=r.data.user; fresh=true;}
+   }
+   await afterSignIn(u);
+   if(restored&&fresh&&u.last_sign_in_at&&!needsPasswordChange(u)) toast("Welcome back. Last signed in "+fmtWhen(u.last_sign_in_at)+".");
+  }
+ }catch(err){status("Setup error: "+err.message);}
+}
+function fillPrivacy(){
+ document.querySelectorAll(".pvCaptcha").forEach(el=>el.classList.toggle("hidden",!TURNSTILE_SITE_KEY));
+ document.querySelectorAll(".minAge").forEach(el=>{el.textContent=MIN_AGE;}); if(window.__localLib)document.querySelectorAll(".pvCdn").forEach(el=>el.remove());
+ document.querySelectorAll(".pvContact").forEach(el=>{
+  el.textContent="";
+  if(PRIVACY_CONTACT_EMAIL){const a=document.createElement("a");a.href="mailto:"+PRIVACY_CONTACT_EMAIL;a.textContent=PRIVACY_CONTACT_EMAIL;el.appendChild(a);}
+  else{el.textContent="(contact email not set up yet, please ask the site owner)";el.style.color="#ffb454";}
+ });
+ const r=$("pvRegion"); r.textContent=PRIVACY_REGION||"the region chosen for this project (ask the site owner which)";
+ if(!PRIVACY_REGION)r.style.color="#ffb454";
+}
+function openTerms(){fillPrivacy(); $("termsOverlay").classList.remove("hidden");$("termsOverlay").scrollTop=0;}
+$("termsLink").onclick=e=>{e.preventDefault();openTerms();};
+$("termsLink2").onclick=e=>{e.preventDefault();openTerms();};
+$("termsFromSettings").onclick=openTerms;
+$("termsClose").onclick=()=>$("termsOverlay").classList.add("hidden");
+(function(){const a=$("privacyProblem"); if(a)a.onclick=e=>{ if(!PRIVACY_CONTACT_EMAIL){e.preventDefault();toast("No contact email is set up yet.");return;} a.href="mailto:"+PRIVACY_CONTACT_EMAIL+"?subject="+encodeURIComponent("VOIDCHAT privacy problem")+"&body="+encodeURIComponent("Please describe the problem. Do not include your password.\n\nMy username: "+(myProfile?myProfile.username:"")); };})();
+function openPrivacy(){fillPrivacy();$("privacyOverlay").classList.remove("hidden");$("privacyOverlay").scrollTop=0;}
+$("privacyLink").onclick=e=>{e.preventDefault();openPrivacy();};
+$("privacyLink2").onclick=e=>{e.preventDefault();openPrivacy();};
+$("privacyFromSettings").onclick=openPrivacy;
+$("privacyClose").onclick=()=>$("privacyOverlay").classList.add("hidden");
+let updReqUntil=0;
+function updReqStat(m,bad){$("updReqStatus").style.color=bad?"#ff9ba9":"#8de2b8";$("updReqStatus").textContent=m;}
+$("updReqSend").onclick=async()=>{
+ if(!currentUser)return;
+ const text=$("updReqText").value.replace(/\s+/g," ").trim();
+ if(text.length<3){updReqStat("Write a little more so we know what you are asking for.",true);return;}
+ if(Date.now()<updReqUntil){updReqStat("You can send another request in "+Math.ceil((updReqUntil-Date.now())/60000)+" minute(s).",true);return;}
+ $("updReqSend").disabled=true; updReqStat("Sending...",false);
+ const {error}=await supabaseClient.from("update_requests").insert({body:text});
+ $("updReqSend").disabled=false;
+ if(error){
+  const m=error.message||"";
+  if(/once every 10 minutes|not allowed|a little more/.test(m)){updReqStat(m,true);const w=m.match(/in (\d+) minute/);if(w)updReqUntil=Date.now()+Number(w[1])*60000;}
+  else if(error.code==="42P01"||/update_requests/.test(m))updReqStat("Update requests aren't switched on yet.",true);
+  else updReqStat("Couldn't send your request. Try again.",true);
+  return;
+ }
+ updReqUntil=Date.now()+600000; $("updReqText").value=""; updReqStat("Sent. Thank you! You can send another in 10 minutes.",false);
+};
+async function openUpdates(){
+ $("updatesOverlay").classList.remove("hidden"); $("updatesOverlay").scrollTop=0;
+ const signedIn=!!currentUser&&!$("app").classList.contains("hidden");
+ $("updRequest").classList.toggle("hidden",!signedIn); $("updRequestLogin").classList.toggle("hidden",signedIn);
+ const list=$("updatesList"); list.innerHTML='<div class="muted" style="padding:12px 0">Loading...</div>';
+ try{
+  const {data,error}=await supabaseClient.from("site_updates").select("id,title,body,created_at").order("created_at",{ascending:false}).limit(100);
+  if(error)throw error;
+  if(!data||!data.length){list.innerHTML='<div class="muted">No updates yet.</div>';return;}
+  list.innerHTML="";
+  data.forEach(u=>{
+   const item=document.createElement("div"); item.className="upd-item";
+   const head=document.createElement("button"); head.type="button"; head.className="upd-head"; head.setAttribute("aria-expanded","false");
+   head.innerHTML="<span>"+escapeHTML(u.title)+"</span><small>"+escapeHTML(new Date(u.created_at).toLocaleDateString([], {day:"numeric",month:"short",year:"numeric"}))+"</small>";
+   const body=document.createElement("div"); body.className="upd-body hidden"; body.textContent=u.body;
+   head.onclick=()=>{
+    const opening=body.classList.contains("hidden");
+    list.querySelectorAll(".upd-body").forEach(b=>b.classList.add("hidden"));
+    list.querySelectorAll(".upd-head").forEach(h=>h.setAttribute("aria-expanded","false"));
+    if(opening){body.classList.remove("hidden"); head.setAttribute("aria-expanded","true");}
+   };
+   item.appendChild(head); item.appendChild(body); list.appendChild(item);
+  });
+ }catch(_){list.innerHTML='<div class="muted" style="color:#ff9ba9">Couldn\'t load the update log.</div>';}
+}
+$("updatesClose").onclick=()=>$("updatesOverlay").classList.add("hidden");
+$("openUpdates").onclick=openUpdates;
+$("latestUpdate").addEventListener("click",e=>{ if(e.target.closest("[data-open-updates]")){e.preventDefault();openUpdates();} });
+let warnCurrent=null;
+async function checkWarnings(){
+ if(!currentUser||!supabaseClient||!$("warnView").classList.contains("hidden"))return;
+ try{
+  const {data}=await supabaseClient.from("warnings").select("id,message").eq("user_id",currentUser.id).eq("acknowledged",false).order("created_at",{ascending:true}).limit(1);
+  if(data&&data.length){warnCurrent=data[0];$("warnText").textContent=warnCurrent.message;$("warnView").classList.remove("hidden");}
+ }catch(_){}
+}
+$("warnOk").onclick=async()=>{
+ if(!warnCurrent)return;
+ $("warnOk").disabled=true;
+ const {error}=await supabaseClient.from("warnings").update({acknowledged:true}).eq("id",warnCurrent.id);
+ $("warnOk").disabled=false;
+ if(error){toast("Couldn't save that: "+error.message);return;}
+ warnCurrent=null;$("warnView").classList.add("hidden");checkWarnings();
+};
+setInterval(checkWarnings,30000);
+// ===== Group chats =====
+const EMPTY_CHAT='<div class="empty"><div class="symbol">&#9671;</div><b>Your space. Your conversations.</b><p>Choose someone from the people list, or search for their username.</p></div>';
+function showEmptyChat(){
+ selectedInvite=null; msgLimit=MSG_PAGE; hasOlder=false; anchorOlder=null; clearReply(); setTimeout(()=>{updatePinBtn();syncTitleTap();},0); $("reqBar").classList.add("hidden"); $("messageInput").placeholder="Write a message...";
+ selectedUser=null; selectedGroup=null; groupSigs="";
+ $("chatTitle").textContent="Choose someone"; $("chatSub").textContent="Find a username to start a conversation";
+ $("messageInput").disabled=true;$("sendBtn").disabled=true;$("blockBtn").disabled=true;$("blockBtn").textContent="Block";$("searchToggle").disabled=true;
+ $("convoSearch").classList.remove("show"); $("convoSearchInput").value="";
+ $("chat").innerHTML=EMPTY_CHAT;
+}
+async function callGroups(payload){
+ const {data:sess}=await supabaseClient.auth.getSession();
+ if(!sess||!sess.session) return {ok:false,error:"Your session expired. Log out and sign in again."};
+ try{
+  const res=await fetch(SUPABASE_URL+"/functions/v1/voidchat-groups",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+sess.session.access_token,"apikey":SUPABASE_ANON_KEY},body:JSON.stringify(payload)});
+  let d=null; try{d=await res.json();}catch(_){}
+  if(!res.ok){
+   if(d&&d.error) return {ok:false,error:d.error};
+   if(res.status===404) return {ok:false,error:"The group function isn't deployed. In Supabase, deploy an Edge Function named exactly voidchat-groups."};
+   if(res.status===401||res.status===403) return {ok:false,error:"Supabase rejected the request. Open the voidchat-groups function's settings and turn Verify JWT off."};
+   return {ok:false,error:"Server replied with status "+res.status+"."};
+  }
+  return {ok:true,data:d};
+ }catch(e){return {ok:false,error:"Can't reach the group function. Check it's deployed with the exact name voidchat-groups and Verify JWT is off. ("+(e&&e.message?e.message:"network error")+")"};}
+}
+let gpKnown=new Set();
+let pkContacts=null, pkContactsAt=0;
+async function pkLoadContacts(){
+ if(pkContacts&&Date.now()-pkContactsAt<60000)return pkContacts;
+ let rr=reqRows||[];
+ if(reqTableOk){const {data:q,error:qe}=await supabaseClient.from("message_requests").select("from_id,to_id,status").or(`from_id.eq.${currentUser.id},to_id.eq.${currentUser.id}`).limit(1000); if(!qe&&q)rr=q;}
+ const ids=[...new Set(rr.filter(r=>r.status==="accepted").map(r=>r.from_id===currentUser.id?r.to_id:r.from_id))].filter(id=>id&&id!==currentUser.id&&!blockedIds.has(id)).slice(0,60);
+ let rows=[];
+ if(ids.length){const {data}=await supabaseClient.from("profiles").select(PCOLS).in("id",ids).limit(60); rows=data||[];}
+ rows.sort((a,b)=>dname(a).localeCompare(dname(b)));
+ pkContacts=rows; pkContactsAt=Date.now(); return rows;
+}
+function makePicker(src,extraExclude){
+ const wrap=document.createElement("div"); wrap.className="pk";
+ wrap.innerHTML='<div class="pkbox"><span class="pkchips" style="display:contents"></span><input class="pkin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Pick from your chats, or type an exact username" aria-label="Add people"></div><div class="pklist hidden" role="listbox"></div>';
+ src.style.display="none"; src.parentNode.insertBefore(wrap,src.nextSibling);
+ const chips=wrap.querySelector(".pkchips"), inp=wrap.querySelector(".pkin"), list=wrap.querySelector(".pklist"), box=wrap.querySelector(".pkbox");
+ let sel=[], items=[], hi=-1, tick=0, timer=null;
+ function sync(){src.value=sel.join(", ");}
+ function drawChips(){chips.innerHTML="";sel.forEach(u=>{const c=document.createElement("span");c.className="pkchip";c.textContent=u;const x=document.createElement("button");x.type="button";x.textContent="\u00d7";x.setAttribute("aria-label","Remove "+u);x.onclick=e=>{e.stopPropagation();sel=sel.filter(v=>v!==u);sync();drawChips();close();};c.appendChild(x);chips.appendChild(c);});}
+ function add(u){u=String(u||"").trim().toLowerCase(); if(!/^[a-z0-9_]{3,20}$/.test(u)||sel.includes(u))return false; sel.push(u); sync(); drawChips(); inp.value=""; return true;}
+ function close(){clearTimeout(timer);tick++;list.classList.add("hidden");hi=-1;}
+ function paint(head){
+  list.innerHTML="";
+  if(!items.length){list.innerHTML='<div class="pkempty">'+(inp.value.trim().length>=3?"No exact match. Check the spelling, or press Enter to add \""+escapeHTML(inp.value.trim().toLowerCase())+"\" anyway.":"Type someone's exact username (3 letters or more).")+'</div>';list.classList.remove("hidden");return;}
+  if(head){const h=document.createElement("div");h.className="pkhead";h.textContent=head;list.appendChild(h);}
+  items.forEach((p,i)=>{const r=document.createElement("div");r.className="pkrow"+(i===hi?" on":"");r.setAttribute("role","option");
+   const nm=dname(p), un=p.username||"";
+   r.innerHTML='<span class="av">'+escapeHTML((nm[0]||"?").toUpperCase())+'</span><span><b>'+escapeHTML(nm)+'</b><small>@'+escapeHTML(un)+'</small></span>';
+   r.onmousedown=e=>{e.preventDefault();add(un);inp.focus();close();}; list.appendChild(r);});
+  list.classList.remove("hidden");
+ }
+ async function show(){
+  const my=++tick, q=inp.value.trim().toLowerCase().replace(/^@/,"");
+  const ex=new Set([...sel,String(myProfile&&myProfile.username||"").toLowerCase(),...(extraExclude?extraExclude():[])]);
+  let out=[]; const seen=new Set();
+  const push=p=>{const u=String(p.username||"").toLowerCase(); if(!u||ex.has(u)||seen.has(u)||blockedIds.has(p.id))return; seen.add(u); out.push(p);};
+  const contacts=await pkLoadContacts(); if(my!==tick)return;
+  contacts.filter(p=>!q||String(p.username).toLowerCase().includes(q)||dname(p).toLowerCase().includes(q)).forEach(push);
+  const nContacts=out.length;
+  if(q.length>=3){
+   const {data}=await supabaseClient.from("profiles").select(PCOLS).neq("id",currentUser.id).ilike("username",q.replace(/[%_\\]/g,m=>"\\"+m)).limit(1);
+   if(my!==tick)return; (data||[]).forEach(push);
+  }
+  items=out.slice(0,8); hi=items.length?0:-1; paint(q?"":(nContacts?"PEOPLE YOU CHAT WITH":""));
+ }
+ inp.addEventListener("focus",show); inp.addEventListener("click",show);
+ inp.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(show,180);});
+ inp.addEventListener("keydown",e=>{
+  if(e.key==="ArrowDown"&&items.length){e.preventDefault();hi=(hi+1)%items.length;paint();}
+  else if(e.key==="ArrowUp"&&items.length){e.preventDefault();hi=(hi-1+items.length)%items.length;paint();}
+  else if(e.key==="Enter"||e.key===","||e.key===" "){
+   const t=inp.value.trim();
+   if(e.key==="Enter"&&!t&&hi<0)return;
+   if(e.key==="Enter"||t){e.preventDefault();
+    if(e.key==="Enter"&&hi>=0&&items[hi]&&(!t||String(items[hi].username).toLowerCase().includes(t.toLowerCase())))add(items[hi].username); else add(t);
+    close();}
+  }
+  else if(e.key==="Backspace"&&!inp.value&&sel.length){sel.pop();sync();drawChips();close();}
+  else if(e.key==="Escape"){close();}
+ });
+ inp.addEventListener("blur",()=>{const t=inp.value.trim(); if(t)add(t); setTimeout(close,120);});
+ box.addEventListener("click",()=>inp.focus());
+ return {reset(){sel=[];inp.value="";sync();drawChips();close();pkContactsAt=0;}};
+}
+let pkCreate=null, pkAdd=null;
+function initPickers(){ if(pkCreate)return; pkCreate=makePicker($("gcNames")); pkAdd=makePicker($("gpNames"),()=>gpKnown); }
+function usernamesFrom(s){return s.split(",").map(x=>x.trim().toLowerCase()).filter(Boolean);}
+function slowOf(g){return Number(g&&g.slow_seconds)||0;}
+function slowLabel(n){return n>=60?(n/60)+" min":n+"s";}
+function groupSub(g){return slowOf(g)?"Group chat \u00b7 Slow mode: "+slowLabel(slowOf(g)):"Group chat";}
+const slowUntil=new Map();
+function slowTick(){
+ const b=$("sendBtn"); if(!b)return;
+ if(selectedGroup){
+  const left=Math.ceil(((slowUntil.get(selectedGroup.id)||0)-Date.now())/1000);
+  if(left>0){b.disabled=true;b.textContent="Wait "+left+"s";return;}
+ }
+ if(b.textContent!=="Send"){b.textContent="Send"; if(selectedGroup)b.disabled=false;}
+}
+setInterval(slowTick,500);
+async function loadGroups(){
+ if(!currentUser)return;
+ loadInvites();
+ const {data:mem,error}=await supabaseClient.from("group_members").select("group_id").eq("user_id",currentUser.id);
+ if(error){ $("groups").innerHTML='<div style="padding:10px 12px;color:#ff9ba9;font-size:11px;overflow-wrap:anywhere">Groups database problem: '+escapeHTML(error.message||"unknown")+'</div>'; return; }
+ const ids=(mem||[]).map(r=>r.group_id);
+ if(!ids.length){myGroups=[];if(selectedGroup){showEmptyChat();}renderGroupsList();return;}
+ const {data:gs,error:gErr}=await supabaseClient.from("groups").select("*").in("id",ids).order("name");
+ if(gErr){ $("groups").innerHTML='<div style="padding:10px 12px;color:#ff9ba9;font-size:11px;overflow-wrap:anywhere">Groups database problem: '+escapeHTML(gErr.message||"unknown")+'</div>'; return; }
+ myGroups=gs||[];
+ if(selectedGroup){const cur=myGroups.find(x=>x.id===selectedGroup.id); if(cur){const was=slowOf(selectedGroup); selectedGroup.slow_seconds=cur.slow_seconds; selectedGroup.created_by=cur.created_by; if(was!==slowOf(cur))$("chatSub").textContent=groupSub(cur);}}
+ if(ids.length&&!myGroups.length){ $("groups").innerHTML='<div style="padding:10px 12px;color:#ff9ba9;font-size:11px;overflow-wrap:anywhere">You are in a group but the database won\'t let you read it. Run the "view my groups" SQL step (step 8).</div>'; return; }
+ const {data:latest}=await supabaseClient.from("group_messages").select("id,group_id,sender_id").in("group_id",ids).order("id",{ascending:false}).limit(200);
+ const newest=new Map(); (latest||[]).forEach(m=>{if(!newest.has(m.group_id))newest.set(m.group_id,m);});
+ newest.forEach((m,gid)=>{
+  const prev=groupLatest.get(gid);
+  if(!groupFirstLoad&&(!(selectedGroup&&selectedGroup.id===gid)||!tabActive())){
+   const fresh=(latest||[]).filter(x=>x.group_id===gid&&(prev===undefined||x.id>prev)&&x.sender_id!==currentUser.id&&!blockedIds.has(x.sender_id)).length;
+   if(fresh){groupUnread.set(gid,(groupUnread.get(gid)||0)+fresh); const g=myGroups.find(x=>x.id===gid); if(!isMuted("group",gid)){toast("New message in "+(g?g.name:"a group")+"."); sendNotify("New message in "+(g?g.name:"a group"),"grp-"+gid,()=>{if(g)chooseGroup(g);});}}
+  }
+  groupLatest.set(gid,m.id);
+ });
+ groupFirstLoad=false;
+ if(selectedGroup&&!myGroups.some(g=>g.id===selectedGroup.id)){showEmptyChat();}
+ renderGroupsList();
+}
+function renderGroupsList(){
+ updateTitle();
+ const box=$("groups"); box.innerHTML="";
+ [...myGroups].sort((a,b)=>pinRank("group",a.id)-pinRank("group",b.id)).forEach(g=>{
+  const btn=document.createElement("button");btn.className="user"+(selectedGroup&&selectedGroup.id===g.id?" selected":"");
+  const unread=groupUnread.get(g.id)||0;
+  btn.innerHTML=`<span class="avatarWrap"><span class="avatar" style="background:#4a3a7a" title="${escapeHTML(g.name)}">${escapeHTML((g.name||"#")[0].toUpperCase())}</span>${badgeHTML(unread,"group",g.id)}</span><span class="user-info"><b>${pins.group.includes(String(g.id))?'<span class="pinMark">\u{1F4CC}</span>':""}${isMuted("group",g.id)?'<span class="pinMark" title="Muted">\u{1F515}</span>':""}${escapeHTML(g.name)}</b><small>Group chat</small></span>`;
+  btn.title=g.name; btn.onclick=()=>chooseGroup(g); box.appendChild(btn);
+ });
+ if(!myGroups.length) box.innerHTML='<div style="padding:12px;color:#9290a5;font-size:12px">No groups yet.</div>';
+}
+async function chooseGroup(g){
+ selectedInvite=null; msgLimit=MSG_PAGE; hasOlder=false; anchorOlder=null; $("reqBar").classList.add("hidden");
+ selectedGroup=g; selectedUser=null; groupUnread.delete(g.id); groupSigs=""; updatePinBtn(); syncTitleTap();
+ $("chatTitle").textContent=g.name; $("chatSub").textContent=groupSub(g);
+ $("messageInput").disabled=false;$("sendBtn").disabled=false;$("blockBtn").disabled=false;$("blockBtn").textContent="Members";$("searchToggle").disabled=false;
+ editingId=null; pendingDeleteId=null; clearReply();
+ $("convoSearch").classList.remove("show"); $("convoSearchInput").value="";
+ renderGroupsList(); renderPeopleList(); await loadGroupMessages(true);
+}
+async function loadGroupMessages(force,quiet){
+ if(!selectedGroup)return; const g=selectedGroup;
+ const {data,error}=await supabaseClient.from("group_messages").select("id,sender_id,body,created_at,reply_to").eq("group_id",g.id).order("created_at",{ascending:false}).limit(msgLimit);
+ if(!selectedGroup||selectedGroup.id!==g.id)return;
+ if(error){if(!quiet)toast("Couldn't load messages.");return;}
+ hasOlder=(data||[]).length>=msgLimit;
+ const rows=(data||[]).slice().reverse().filter(m=>!blockedIds.has(m.sender_id));
+ const sig=g.id+":"+msgLimit+":"+rows.map(r=>r.id).join(",");
+ const need=[...new Set(rows.map(r=>r.sender_id))].filter(id=>!nameCache.has(id));
+ if(need.length){const {data:ps}=await supabaseClient.from("profiles").select(PCOLS).in("id",need);(ps||[]).forEach(p=>nameCache.set(p.id,dname(p)));}
+ if(!selectedGroup||selectedGroup.id!==g.id)return;
+ if(!force&&sig===groupSigs)return; groupSigs=sig;
+ renderMessages(rows);
+}
+function gcStat(m,bad=true){$("gcStatus").style.color=bad?"#ff9ba9":"#8de2b8";$("gcStatus").textContent=m;}
+$("newGroupBtn").onclick=()=>{initPickers();$("gcName").value="";$("gcNames").value="";pkCreate.reset();gcStat("");$("gcCreate").disabled=false;$("groupCreate").classList.remove("hidden");$("gcName").focus();};
+$("gcCancel").onclick=()=>$("groupCreate").classList.add("hidden");
+$("gcCreate").onclick=async()=>{
+ const name=$("gcName").value.trim(), names=usernamesFrom($("gcNames").value);
+ if(!name){gcStat("Give the group a name.");return;}
+ if(!names.length){gcStat("Add at least one username.");return;}
+ $("gcCreate").disabled=true; gcStat("Creating...",false);
+ const out=await callGroups({action:"create",name,usernames:names});
+ $("gcCreate").disabled=false;
+ if(!out.ok){gcStat(out.error);return;}
+ $("groupCreate").classList.add("hidden");
+ const sk=out.data.skipped||[]; toast("Group created. Invites sent; people join when they accept."+(sk.length?" Couldn't invite: "+sk.join(", "):""));
+ await loadGroups();
+ let g=myGroups.find(x=>x.id===out.data.group.id);
+ if(!g){
+  g={id:out.data.group.id,name:out.data.group.name}; myGroups.push(g); renderGroupsList();
+  toast("Group created, but the database isn't letting you read it. Run SQL steps 7 and 8 (group permissions) in Supabase.");
+ }
+ chooseGroup(g);
+};
+function gpStat(m,bad=true){$("gpStatus").style.color=bad?"#ff9ba9":"#8de2b8";$("gpStatus").textContent=m;}
+async function openGroupPanel(){
+ if(!selectedGroup)return;
+ initPickers(); $("gpTitle").textContent=selectedGroup.name.toUpperCase(); gpStat(""); $("gpNames").value=""; pkAdd.reset(); $("gpMembers").textContent="Loading...";
+ $("groupPanel").classList.remove("hidden"); await refreshGroupPanel();
+}
+async function refreshGroupPanel(){
+ const g=selectedGroup; if(!g)return;
+ const out=await callGroups({action:"members",group_id:g.id});
+ if(!out.ok){$("gpMembers").textContent="";gpStat(out.error);return;}
+ const mem=out.data.members||[]; const isCreator=out.data.created_by===currentUser.id;
+ $("gpSlowWrap").classList.toggle("hidden",!isCreator); if(isCreator&&document.activeElement!==$("gpSlow"))$("gpSlow").value=String(slowOf(g));
+ $("gpAddWrap").classList.toggle("hidden",!isCreator); $("gpRenameWrap").classList.toggle("hidden",!isCreator);
+ if(isCreator&&document.activeElement!==$("gpName"))$("gpName").value=g.name;
+ gpKnown=new Set([...mem.map(m=>String(m.username||"").toLowerCase()),...(out.data.invited||[]).map(i=>String(i.username||"").toLowerCase())]);
+ const box=$("gpMembers"); box.innerHTML="";
+ mem.forEach(m=>{
+  const row=document.createElement("div"); row.style.cssText="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #28283a";
+  const tag=m.id===out.data.created_by?' <span style="color:#9290a5;font-size:12px">(owner)</span>':(m.id===currentUser.id?' <span style="color:#9290a5;font-size:12px">(you)</span>':"");
+  row.innerHTML="<span>"+escapeHTML(dname(m))+(handleLine(m)?' <span style="color:#9290a5;font-size:12px">(@'+escapeHTML(m.username)+")</span>":"")+tag+"</span>";
+  row.firstChild.style.cursor="pointer"; row.firstChild.title="View profile"; row.firstChild.onclick=()=>openProfile(m.id,m.username,null,m.display_name);
+  if(isCreator&&m.id!==currentUser.id){
+   const b=document.createElement("button"); b.type="button"; b.textContent="Remove"; b.style.cssText="background:none;color:#ff9ba9;font-size:12px;text-decoration:underline";
+   b.onclick=async()=>{b.disabled=true;const r=await callGroups({action:"remove",group_id:g.id,user_id:m.id});if(!r.ok){gpStat(r.error);b.disabled=false;return;}gpStat(dname(m)+" removed.",false);refreshGroupPanel();};
+   row.appendChild(b);
+  }
+  box.appendChild(row);
+ });
+ const inv=isCreator?(out.data.invited||[]):[];
+ if(inv.length){
+  const h=document.createElement("div"); h.style.cssText="margin-top:12px;color:#9290a5;font-size:12px;letter-spacing:1px"; h.textContent="WAITING FOR A REPLY"; box.appendChild(h);
+  inv.forEach(i=>{
+   const row=document.createElement("div"); row.style.cssText="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #28283a";
+   row.innerHTML="<span>"+escapeHTML(i.display_name||i.username)+(i.display_name?' (@'+escapeHTML(i.username)+")":"")+' <span style="color:#9290a5;font-size:12px">(invited)</span></span>';
+   const b=document.createElement("button"); b.type="button"; b.textContent="Cancel invite"; b.style.cssText="background:none;color:#ff9ba9;font-size:12px;text-decoration:underline";
+   b.onclick=async()=>{b.disabled=true;const r=await callGroups({action:"cancel_invite",group_id:g.id,invite_id:i.id});if(!r.ok){gpStat(r.error);b.disabled=false;return;}gpStat("Invite to "+(i.display_name||i.username)+" cancelled.",false);refreshGroupPanel();};
+   row.appendChild(b); box.appendChild(row);
+  });
+ }
+}
+$("gpAdd").onclick=async()=>{
+ const names=usernamesFrom($("gpNames").value); if(!names.length||!selectedGroup){gpStat("Type at least one username.");return;}
+ $("gpAdd").disabled=true; gpStat("Sending invites...",false);
+ const out=await callGroups({action:"add",group_id:selectedGroup.id,usernames:names});
+ $("gpAdd").disabled=false;
+ if(!out.ok){gpStat(out.error);return;}
+ const sk=out.data.skipped||[]; gpStat(sk.length?("Invites sent. Couldn't invite: "+sk.join(", ")):"Invites sent. They join when they accept.",false);
+ $("gpNames").value=""; pkAdd.reset(); refreshGroupPanel();
+};
+$("gpRename").onclick=async()=>{
+ const name=$("gpName").value.trim(), g=selectedGroup; if(!g)return;
+ if(!name){gpStat("Give the group a name.");return;}
+ if(name===g.name){gpStat("That's already the name.");return;}
+ $("gpRename").disabled=true; gpStat("Renaming...",false);
+ const out=await callGroups({action:"rename",group_id:g.id,name});
+ $("gpRename").disabled=false;
+ if(!out.ok){gpStat(out.error);return;}
+ g.name=out.data.group.name; $("gpTitle").textContent=g.name.toUpperCase();
+ if(selectedGroup&&selectedGroup.id===g.id)$("chatTitle").textContent=g.name;
+ gpStat("Group renamed.",false); await loadGroups();
+};
+$("gpSlowSave").onclick=async()=>{
+ const g=selectedGroup; if(!g)return; const secs=Number($("gpSlow").value);
+ $("gpSlowSave").disabled=true; gpStat("Saving...",false);
+ const {error}=await supabaseClient.rpc("voidchat_set_slow",{gid:String(g.id),secs});
+ $("gpSlowSave").disabled=false;
+ if(error){gpStat(/function|schema cache|42883/i.test(error.message||"")?"Slow mode isn't set up yet. Run the slow mode SQL in Supabase.":error.message);return;}
+ g.slow_seconds=secs; if(selectedGroup&&selectedGroup.id===g.id)$("chatSub").textContent=groupSub(g);
+ gpStat(secs?"Slow mode is on: "+slowLabel(secs)+".":"Slow mode is off.",false); loadGroups();
+};
+$("gpClose").onclick=()=>$("groupPanel").classList.add("hidden");
+let gpLeaveArmed=false;
+$("gpLeave").onclick=async()=>{
+ if(!gpLeaveArmed){gpLeaveArmed=true;$("gpLeave").textContent="Click again to leave";setTimeout(()=>{gpLeaveArmed=false;$("gpLeave").textContent="Leave group";},5000);return;}
+ gpLeaveArmed=false; $("gpLeave").textContent="Leave group";
+ const g=selectedGroup; if(!g)return;
+ const out=await callGroups({action:"leave",group_id:g.id});
+ if(!out.ok){gpStat(out.error);return;}
+ $("groupPanel").classList.add("hidden"); showEmptyChat();
+ myGroups=myGroups.filter(x=>x.id!==g.id); renderGroupsList(); loadGroups(); toast("You left "+g.name+".");
+};
+setInterval(()=>{ if(selectedGroup&&currentUser&&!$("app").classList.contains("hidden")) loadGroupMessages(false,true); },3000);
+setInterval(loadGroups,5000);
+setInterval(()=>{ if(currentUser&&!$("app").classList.contains("hidden")&&(selectedUser||selectedGroup)&&!document.hidden)loadReactions(); },4000);
+// Backup for the live push: re-check direct-message unread counts (sidebar badges + tab title) every 5 seconds.
+setInterval(()=>{ if(currentUser&&!$("app").classList.contains("hidden")&&!$("userSearch").value.trim())loadPeople(true); },5000);
+document.addEventListener("visibilitychange",onBecameActive);
+window.addEventListener("focus",onBecameActive);
+
+init();
+})();
+</script>
+</body>
+</html>
